@@ -6,6 +6,8 @@
 | Field | Details |
 |---|---|
 | Project Name | QueueWise |
+| Document Name | Project Brief |
+| Document ID | QW-BA-001 |
 | Project Type | Cross-Platform Mobile Application and Web-Based Management System |
 | Project Domain | Healthcare – Hospitals and Clinics |
 | Project Category | Individual Portfolio Project |
@@ -21,341 +23,298 @@
 
 ## 1. Project Overview
 
-QueueWise is an AI-powered smart queue and appointment management system proposed for hospitals and clinics.
+QueueWise is a proposed AI-powered smart queue and appointment management system designed for hospitals and clinics.
 
-The system aims to improve the management of patient appointments and queues through a centralized digital platform. It will provide patients with a mobile application to manage appointments, obtain digital queue tickets, monitor their queue positions, and view estimated waiting times.
+The system aims to improve the management of patient appointments and queues by providing patients with convenient access to appointment information, queue status, and estimated waiting times.
 
-Healthcare staff will have access to a web-based management dashboard to organize appointments, manage patient queues, update service statuses, and monitor queue activities. Administrators will be able to manage system information and access operational analytics.
+QueueWise will consist of a cross-platform mobile application for patients and a web-based management dashboard for authorized hospital staff and administrators.
 
-An AI-based waiting-time prediction component will be developed using Python and machine-learning techniques to estimate patient waiting times based on relevant queue information.
+The system will also incorporate a Python-based waiting-time prediction component that estimates patient waiting times using queue information and historical data.
 
-QueueWise will consist of a cross-platform mobile application and a web-based management system supported by a backend service and database.
-
-The project will be independently planned, designed, and developed as a portfolio project using documented assumptions, simulated scenarios, and synthetic datasets. It is not intended to represent an existing hospital deployment.
+This project is being developed as an individual portfolio project to demonstrate Business Analysis and Software Development skills.
 
 ## 2. Background and Business Problem
 
-Managing patient appointments and queues is an important operational activity in hospitals and clinics.
+Hospitals and clinics may experience challenges in managing patient appointments and queues.
 
-Depending on the processes and systems used by a healthcare facility, patients and healthcare staff may experience challenges such as:
+Potential challenges include:
 
-- Limited visibility into current queue positions.
-- Uncertainty about expected waiting times.
-- Difficulties coordinating appointments and walk-in queues.
-- Additional administrative effort when managing queues manually.
-- Limited access to consolidated information about queue activities and performance.
+- Patients may have limited visibility into their current queue status.
+- Patients may experience uncertainty about expected waiting times.
+- Reception staff may need to manage appointments and queue information manually.
+- Healthcare administrators may have limited access to centralized queue information.
+- Inefficient queue management may contribute to longer perceived waiting times and patient inconvenience.
 
-These potential challenges provide the business context for the proposed QueueWise solution.
-
-The project aims to explore how digital appointment management, queue monitoring, waiting-time estimation, and operational analytics could support a more organized patient queue management process.
-
-**Problem Context:** The challenges described above are initial project assumptions based on the proposed healthcare domain. They have not been validated through interviews, surveys, or direct observations at actual healthcare facilities.
+These challenges represent potential business problems identified for this proposed project. They have not been validated through real hospital interviews or operational research.
 
 ## 3. Project Purpose
 
-The purpose of QueueWise is to design and develop a smart digital solution that demonstrates how mobile technology, centralized queue management, and machine-learning-based waiting-time estimation can support appointment and queue management in healthcare environments.
+The purpose of QueueWise is to design and develop a smart digital solution that supports appointment scheduling, queue management, and estimated waiting-time monitoring.
 
-The project also aims to demonstrate the application of Business Analysis and Software Development practices throughout the system development lifecycle.
+The system aims to improve information accessibility, support staff in managing queues, and provide administrators with useful operational insights.
 
 ## 4. Project Objectives
 
-The main objectives of QueueWise are:
+The main objectives are:
 
-1. To provide a digital platform for managing patient appointments.
-2. To enable patients to obtain digital queue tickets.
-3. To allow patients to monitor their queue positions and queue status.
-4. To develop a Python-based algorithm for estimating patient waiting times.
-5. To provide healthcare staff with tools to manage appointments and patient queues.
-6. To provide administrators with system management and operational analytics features.
-7. To support timely queue information updates through the application.
-8. To demonstrate the use of Business Analysis techniques in identifying, documenting, and managing system requirements.
-9. To develop a functional, maintainable, and user-friendly software solution using modern development technologies.
+1. Develop a user-friendly mobile application for patients.
+2. Provide appointment booking and management functionality.
+3. Enable patients to monitor their queue status.
+4. Develop a web-based dashboard for hospital staff and administrators.
+5. Implement an AI-based waiting-time prediction component using Python.
+6. Provide real-time or near-real-time queue information where supported by the implementation.
+7. Generate analytical reports and visualizations.
+8. Apply appropriate authentication and role-based access control.
+9. Demonstrate Business Analysis and Software Development practices through structured project documentation and implementation.
 
 ## 5. Proposed Solution
 
-QueueWise will consist of three main functional areas.
+QueueWise will include the following main components.
 
 ### 5.1 Patient Mobile Application
 
-The patient application will be developed using React Native and Expo, with support for Android and iOS.
+The mobile application will allow patients to:
 
-Proposed features include:
-
-- Patient registration and login.
-- Secure user authentication.
-- Viewing available healthcare facilities.
-- Browsing departments and available appointment options.
-- Booking and managing appointments.
-- Viewing appointment details.
-- Receiving digital queue tickets.
-- Monitoring current queue positions.
-- Viewing estimated waiting times.
-- Receiving relevant appointment and queue notifications.
-- Managing personal account information.
+- Register and log in.
+- View available hospitals or clinics.
+- View available services and appointment information.
+- Book appointments.
+- View upcoming appointments.
+- Check their queue position.
+- View estimated waiting times.
+- Receive relevant appointment and queue notifications where supported.
 
 ### 5.2 Staff Management Dashboard
 
-The staff dashboard will be a web-based application designed to support appointment and queue management activities.
+The web-based staff dashboard will support authorized staff in:
 
-Proposed features include:
-
-- Secure staff authentication.
 - Viewing daily appointments.
-- Accessing relevant patient appointment information.
-- Managing patient queues.
-- Updating queue and appointment statuses.
+- Managing patient queue information.
+- Updating queue status.
 - Managing service counters.
-- Monitoring current queue activities.
-- Viewing waiting-time estimates.
-- Accessing relevant operational information.
+- Monitoring patients waiting for services.
+- Viewing estimated waiting times.
 
 ### 5.3 Administrator Dashboard
 
-The administrator dashboard will provide management and monitoring capabilities.
+The administrator dashboard will provide:
 
-Proposed features include:
+- Overview of queue activities.
+- Appointment statistics.
+- Queue performance information.
+- Service and counter management.
+- Analytical charts and reports.
+- User and role management.
 
-- Managing healthcare facility information.
-- Managing departments.
-- Managing staff accounts and roles.
-- Monitoring system activities.
-- Viewing appointment and queue statistics.
-- Accessing operational analytics.
-- Generating relevant reports.
+### 5.4 AI-Based Waiting-Time Prediction
 
-The administrator and staff functions will be implemented as role-based areas of the web management system.
+QueueWise will include a Python-based prediction component to estimate patient waiting times.
 
-## 6. AI-Based Waiting-Time Prediction
+The initial prediction approach will use a self-developed algorithm. A machine learning model may be introduced in a later development stage.
 
-One of the main features of QueueWise will be an intelligent waiting-time estimation component developed using Python.
-
-The initial version will use a self-developed prediction algorithm and synthetic queue data.
-
-Potential input variables include:
+Potential prediction inputs include:
 
 - Number of patients ahead in the queue.
 - Number of active service counters.
-- Average patient service duration.
-- Time of day.
-- Day of the week.
+- Average service duration.
 - Historical queue information.
+- Day of the week.
+- Time of day.
 
-The development process will begin with a baseline prediction approach. Machine-learning models, including Random Forest Regression, may be explored as the project progresses.
+The prediction component will initially be developed and evaluated using synthetic data.
 
-The prediction component will be evaluated using appropriate regression metrics, such as:
+Predicted waiting times will be estimates and will not guarantee actual waiting times.
 
-- Mean Absolute Error (MAE).
-- Root Mean Squared Error (RMSE).
-- R-squared (R²), where appropriate.
+## 6. Project Scope
 
-The purpose of the prediction feature is to provide estimated waiting times rather than guaranteed waiting periods.
+### 6.1 In Scope
 
-All initial datasets will be synthetically generated for development, demonstration, and testing. Prediction results will not be presented as evidence of accuracy in real hospitals.
+The project will include:
 
-## 7. Project Scope
-
-### 7.1 In Scope
-
-The following activities and functionalities are included in the initial project scope:
-
-- Business analysis and requirements documentation.
-- Stakeholder identification and analysis.
-- Business process analysis and workflow design.
-- UI/UX design and prototyping.
-- Cross-platform patient mobile application development.
-- User registration and authentication.
+- Patient mobile application.
+- Patient registration and authentication.
 - Appointment booking and management.
-- Digital queue ticket generation.
-- Queue position and status monitoring.
-- Waiting-time estimation.
-- Staff web dashboard development.
-- Administrator management features.
-- Backend API and database development.
-- Python-based waiting-time prediction.
-- Operational analytics and reporting.
-- Functional and non-functional software testing.
-- Technical documentation and GitHub portfolio preparation.
+- Queue position monitoring.
+- Estimated waiting-time prediction.
+- Staff management dashboard.
+- Administrator dashboard.
+- Queue and counter management.
+- Database design and implementation.
+- Backend API development.
+- Basic analytics and reporting.
+- Role-based access control.
+- Software testing and documentation.
 
-### 7.2 Out of Scope
+### 6.2 Out of Scope
 
-The following items are excluded from the initial project scope:
+The following features are excluded from the initial project scope:
 
-- Actual deployment in hospitals or clinics.
-- Integration with existing hospital information management systems.
-- Collection or processing of real patient medical records.
-- Medical diagnosis or treatment recommendations.
-- Clinical decision-making functionalities.
+- Medical diagnosis and treatment recommendations.
+- Electronic medical record management.
+- Prescription management.
 - Payment gateway integration.
-- Direct integration with real hospital equipment.
-- Claims of verified real-world prediction accuracy.
-- Commercial production deployment and regulatory certification.
+- Direct integration with real hospital information systems.
+- Deployment in an actual hospital environment.
+- Use of real patient medical information.
 
-These exclusions may be reconsidered in future versions if the project scope and available resources change.
+These features may be considered for future development if appropriate requirements and resources become available.
 
-## 8. Target Stakeholders
+## 7. Target Stakeholders
 
-The following stakeholder groups have been identified for the proposed system.
+The proposed system identifies the following potential stakeholders:
 
-| Stakeholder | Proposed Interest / Responsibility |
+| Stakeholder | Main Interest |
 |---|---|
-| Patients | Book appointments and monitor queue information. |
-| Receptionists | Manage appointments and patient queues. |
-| Doctors and Healthcare Staff | Access relevant queue information and patient schedules. |
-| Hospital Administrators | Manage departments, staff, and operational information. |
-| System Administrators | Manage system access, configuration, and maintenance. |
+| Patients | Appointment booking and queue monitoring |
+| Receptionists | Appointment and queue management |
+| Doctors and Healthcare Staff | Access to relevant queue information |
+| Hospital Administrators | Operational monitoring and reporting |
+| System Administrators | System and user management |
+| IT Support Personnel | Technical support and maintenance |
+| Project Owner/Developer | Requirements analysis, design, development, and testing |
 
-These stakeholder groups are hypothetical and have been identified for the purpose of requirements analysis. No actual stakeholder participation or interviews have taken place.
+These stakeholder groups are hypothetical and are identified based on the proposed system domain.
 
-## 9. Proposed Technology Stack
-
-The following technologies are proposed for the development of QueueWise.
+## 8. Proposed Technology Stack
 
 | Component | Proposed Technology |
 |---|---|
 | Mobile Application | React Native, Expo, TypeScript |
-| Web Management Dashboard | React, TypeScript |
-| Backend and Authentication | Supabase |
+| Web Dashboard | React, TypeScript |
+| Backend | Supabase and FastAPI |
 | Database | PostgreSQL |
-| AI and Machine Learning | Python, Scikit-learn |
-| Prediction API | FastAPI |
+| AI/ML Development | Python, scikit-learn |
+| API Development | FastAPI |
 | UI/UX Design | Figma |
 | Version Control | Git and GitHub |
 | Project Management | Jira |
-| System and Process Diagrams | Draw.io |
+| System Diagrams | Draw.io |
 
-The technology choices may be refined during the architecture and implementation phases based on technical requirements and project constraints.
+The technology choices may be refined during the technical design and implementation phases.
 
-## 10. Project Constraints
+## 9. Project Constraints
 
-The project will be developed under the following constraints:
+The project has the following constraints:
 
-- The project is undertaken independently by one student.
-- No direct access to hospitals, clinics, or healthcare professionals is available for this project.
-- No real patient data will be collected.
-- Synthetic datasets will be used for initial development and testing.
-- Development will prioritize free and accessible tools and services.
-- Development time and available computing resources may limit the initial implementation scope.
-- The project will be developed as a portfolio demonstration rather than a production healthcare system.
+- It is an individual portfolio project.
+- Development will be completed without direct access to hospital environments.
+- No real hospital stakeholders will be interviewed or consulted.
+- Synthetic data will be used for development and testing.
+- The project will prioritize free development tools and services.
+- Development time and available computing resources may limit certain advanced features.
+- Real-world performance and operational suitability cannot be established through this portfolio project alone.
 
-## 11. Project Assumptions
+## 10. Project Assumptions
 
-The following assumptions will guide the initial requirements and design activities:
+The following assumptions will guide the initial project design:
 
-- Patients are able to access the mobile application using a compatible smartphone.
-- Internet connectivity is available for online system features.
-- Healthcare facilities have staff members responsible for appointment and queue management.
-- Staff members have access to the web-based management dashboard.
-- Queue information can be updated by authorized staff.
-- Historical queue information can be represented using synthetic datasets during development.
-- The proposed workflows are reasonable starting points for designing a demonstration system.
+- Patients will have access to a smartphone and an internet connection.
+- Hospital staff will access the management dashboard through a web browser.
+- Queue information will be updated by authorized staff or through supported system processes.
+- Historical queue data will be available in the form of synthetic datasets for model development.
+- Users will have different access permissions depending on their roles.
+- The proposed workflows represent hypothetical hospital and clinic operations.
 
-These assumptions will be documented and reviewed as the project progresses. They should not be interpreted as verified facts about all hospitals or clinics.
+These assumptions will be reviewed and refined during requirements analysis.
 
-## 12. Expected Project Deliverables
+## 11. Expected Deliverables
 
-The expected deliverables are:
+The expected project deliverables include:
 
 ### Business Analysis Deliverables
 
 - Project Brief.
 - Stakeholder Analysis.
-- Business Requirements Document (BRD).
-- Business Process Models.
-- Software Requirements Specification (SRS).
-- Functional and Non-Functional Requirements.
+- Business Requirements Document.
+- Business Process Analysis.
+- Software Requirements Specification.
 - User Stories and Acceptance Criteria.
-- Use Case Diagram and Descriptions.
-- Agile Product Backlog.
-- Requirements Traceability Matrix (RTM).
+- Use Case Specifications.
+- Requirements Traceability Matrix.
 
-### Design and Technical Deliverables
+### Design Deliverables
 
-- UI/UX wireframes and prototype.
-- System Architecture Diagram.
-- Database Design and Entity Relationship Diagram (ERD).
-- Patient Mobile Application.
-- Staff and Administrator Web Dashboard.
-- Backend Services and Database.
-- Python-Based Waiting-Time Prediction Component.
-- API Documentation.
+- UI/UX wireframes and prototypes.
+- System architecture diagram.
+- Database Entity Relationship Diagram (ERD).
+- Process flow diagrams.
 
-### Testing and Portfolio Deliverables
+### Development Deliverables
+
+- QueueWise patient mobile application.
+- Staff and administrator web dashboard.
+- Backend services and database.
+- Python-based waiting-time prediction component.
+- Analytics and reporting features.
+
+### Testing and Documentation Deliverables
 
 - Test Plan and Test Cases.
-- Simulated User Acceptance Testing (UAT) Scenarios.
-- Test Results and Defect Records.
-- Project README and User Guide.
-- Screenshots and Demonstration Materials.
-- Source Code Repository on GitHub.
+- Simulated User Acceptance Testing documentation.
+- Technical documentation.
+- Project README.
+- Screenshots and project demonstration materials.
 
-The deliverables will be prepared progressively according to the project development phases.
+## 12. Project Success Criteria
 
-## 13. Project Success Criteria
+The project will be considered successfully completed when:
 
-The project will be considered successful when the following proposed acceptance goals are achieved:
+1. The planned core features are implemented.
+2. Patients can complete the main appointment and queue-monitoring workflows.
+3. Authorized staff can manage queue information.
+4. Administrators can access relevant system analytics.
+5. The waiting-time prediction component produces estimates using the available input data.
+6. The application and backend components communicate correctly.
+7. Core functional requirements pass the defined software tests.
+8. Project documentation is maintained and organized.
+9. The project is presented clearly as an individual portfolio project.
 
-1. Patients can register, log in, and manage their accounts.
-2. Patients can view available appointment options and book appointments.
-3. The system can generate unique digital queue tickets.
-4. Patients can view their queue positions and current statuses.
-5. The system can generate waiting-time estimates using the prediction component.
-6. Authorized staff can manage appointments and queue activities.
-7. Administrators can manage relevant system information.
-8. The system can display meaningful queue and appointment analytics.
-9. Core functional requirements pass their defined test cases.
-10. Relevant non-functional requirements are evaluated through appropriate testing.
-11. Business Analysis and technical documentation are maintained.
-12. The completed project is presented through a well-organized GitHub repository.
+Success will be evaluated through implementation results and simulated testing, not real hospital deployment or stakeholder validation.
 
-These criteria define the intended project outcomes. They do not represent verified improvements in actual healthcare operations.
-
-## 14. Project Development Approach
+## 13. Development Approach
 
 QueueWise will follow an Agile-inspired iterative development approach.
 
-The project will be divided into the following development phases:
+The proposed development phases are:
 
-| Phase | Main Activities |
+| Phase | Description |
 |---|---|
-| Phase 1 – Project Setup | Development environment, project structure, and GitHub setup. |
-| Phase 2 – Business Analysis | Project planning, stakeholder analysis, requirements, and process modelling. |
-| Phase 3 – UI/UX Design | Wireframes, prototypes, and interface design. |
-| Phase 4 – System Design | System architecture, database design, and API planning. |
-| Phase 5 – Mobile Development | Patient application development. |
-| Phase 6 – Backend Development | Authentication, database operations, and application services. |
-| Phase 7 – Web Development | Staff and administrator dashboard development. |
-| Phase 8 – AI Development | Synthetic dataset preparation and waiting-time prediction. |
-| Phase 9 – Integration and Testing | Component integration, functional testing, and simulated UAT. |
-| Phase 10 – Finalization | Documentation, screenshots, and portfolio presentation. |
+| Phase 1 | Project initiation and requirements analysis |
+| Phase 2 | UI/UX design and system architecture |
+| Phase 3 | Database and backend development |
+| Phase 4 | Patient mobile application development |
+| Phase 5 | Staff and administrator dashboard development |
+| Phase 6 | AI-based waiting-time prediction development |
+| Phase 7 | System integration and testing |
+| Phase 8 | Documentation and portfolio presentation |
 
-Each phase will be completed incrementally, with requirements and implementation details reviewed as necessary.
+Each phase will be completed progressively, with requirements and design decisions reviewed as development continues.
 
-## 15. Project Risks and Mitigation
+## 14. Project Risks and Mitigation
 
-| Potential Risk | Proposed Mitigation |
+| Risk | Proposed Mitigation |
 |---|---|
-| Limited access to real healthcare data | Use clearly labelled synthetic datasets. |
-| Prediction model limitations | Establish a baseline and evaluate models using suitable metrics. |
-| Changes in project requirements | Maintain documented requirements and an organized backlog. |
-| Technical integration difficulties | Develop and test system components incrementally. |
-| Limited development resources | Prioritize essential features and use suitable free development tools. |
-| Security and privacy concerns | Apply appropriate authentication, authorization, and data protection practices. |
-| Unrealistic assumptions about healthcare workflows | Clearly document assumptions and avoid claims of real-world validation. |
+| Limited access to real hospital data | Use clearly identified synthetic datasets |
+| Inaccurate waiting-time estimates | Evaluate the prediction model using suitable metrics |
+| Limited development resources | Prioritize essential features and use free tools |
+| Technical integration difficulties | Develop and test components incrementally |
+| Security and privacy concerns | Apply authentication, authorization, and data protection practices |
+| Scope expansion | Maintain a defined initial project scope |
 
-## 16. Conclusion
+## 15. Conclusion
 
-QueueWise is an individual portfolio project that aims to demonstrate the application of Business Analysis and Software Development practices in designing and developing an AI-powered smart queue and appointment management solution for the healthcare domain.
+QueueWise is a proposed smart queue and appointment management system intended to demonstrate how digital technologies and data-driven approaches can support hospital and clinic queue management.
 
-By combining a cross-platform mobile application, a web-based management system, backend services, and a Python-based waiting-time prediction component, the project will explore how digital technologies can support appointment coordination and queue visibility.
+The project combines Business Analysis activities with practical software development, including requirements engineering, system design, mobile application development, web development, database management, and AI-based waiting-time prediction.
 
-The project will be developed using documented assumptions, synthetic datasets, iterative development, and structured testing.
-
-The expected final outcome is a functional software demonstration supported by professional Business Analysis documentation, technical design materials, and a well-documented GitHub repository.
+As an individual portfolio project, QueueWise will use hypothetical workflows and synthetic data. It will not claim to represent a validated or deployed hospital solution.
 
 ---
 
 **End of Document**
 
-**QueueWise – Project Brief**
-**Document Version:** 1.0
-**Document Status:** Initial Draft
+Project: QueueWise  
+Document: Project Brief  
+Document ID: QW-BA-001  
+Version: 1.0  
+Status: Initial Draft
