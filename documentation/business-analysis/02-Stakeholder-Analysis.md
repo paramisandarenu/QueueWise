@@ -303,8 +303,10 @@ Understanding these stakeholder groups will help guide the design and developmen
 
 **End of Document**
 
-Project: QueueWise  
-Document: Stakeholder Analysis  
-Document ID: QW-BA-002  
-Version: 1.0  
-Status: Initial Draft
+| Field | Details |
+|---|---|
+| Project | QueueWise |
+| Document | Stakeholder Analysis |
+| Document ID | QW-BA-002 |
+| Version | 1.0 |
+| Status | Initial Draft |

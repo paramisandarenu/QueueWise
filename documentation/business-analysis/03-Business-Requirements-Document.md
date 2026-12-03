@@ -323,13 +323,14 @@ This Business Requirements Document defines the initial business needs and high-
 It establishes the proposed system scope, business objectives, stakeholder needs, business rules, expected benefits, constraints, and success criteria.
 
 The document will guide the next stages of Business Analysis and Software Development, particularly business process analysis and detailed software requirements specification.
-
 ---
 
 **End of Document**
 
-Project: QueueWise  
-Document: Business Requirements Document  
-Document ID: QW-BA-003  
-Version: 1.0  
-Status: Initial Draft
+| Field | Details |
+|---|---|
+| Project | QueueWise |
+| Document | Business Requirements Document |
+| Document ID | QW-BA-003 |
+| Version | 1.0 |
+| Status | Initial Draft |
