@@ -429,7 +429,7 @@ The document will guide the next stages of system design, implementation, and te
 
 ---
 
-*End of Document**
+**End of Document**
 
 Project: QueueWise
 Document: Software Requirements Specification  
