@@ -323,6 +323,7 @@ This Business Requirements Document defines the initial business needs and high-
 It establishes the proposed system scope, business objectives, stakeholder needs, business rules, expected benefits, constraints, and success criteria.
 
 The document will guide the next stages of Business Analysis and Software Development, particularly business process analysis and detailed software requirements specification.
+
 ---
 
 **End of Document**
