@@ -277,7 +277,8 @@ The analysis provides a foundation for the next stages of requirements specifica
 
 **End of Document**
 
-**QueueWise – Business Process Analysis**
-**Document ID:** QW-BA-004
-**Document Version:** 1.0
-**Document Status:** Initial Draft
+Project: QueueWise  
+Document: Business Process Analysis
+Document ID: QW-BA-004
+Document Version: 1.0
+Document Status: Initial Draft
