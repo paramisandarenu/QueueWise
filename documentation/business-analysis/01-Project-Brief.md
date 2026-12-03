@@ -185,6 +185,7 @@ These stakeholder groups are hypothetical and are identified based on the propos
 | Database | PostgreSQL |
 | AI/ML Development | Python, scikit-learn |
 | API Development | FastAPI |
+|Code Editor / Development Environment | Visual Studio Code (VS Code) |
 | UI/UX Design | Figma |
 | Version Control | Git and GitHub |
 | Project Management | Jira |
