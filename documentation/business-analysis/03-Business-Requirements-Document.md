@@ -330,8 +330,6 @@ The document will guide the next stages of Business Analysis and Software Develo
 
 | Field | Details |
 |---|---|
-| Project | QueueWise |
-| Document | Business Requirements Document |
 | Document ID | QW-BA-003 |
-| Version | 1.0 |
-| Status | Initial Draft |
+| Document Version | 1.0 |
+| Document Status | Initial Draft |

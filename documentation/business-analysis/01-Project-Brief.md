@@ -316,8 +316,6 @@ As an individual portfolio project, QueueWise will use hypothetical workflows an
 
 | Field | Details |
 |---|---|
-| Project | QueueWise |
-| Document | Project Brief |
 | Document ID | QW-BA-001 |
-| Version | 1.0 |
-| Status | Initial Draft |
+| Document Version | 1.0 |
+| Document Status | Initial Draft |
