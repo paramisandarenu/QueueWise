@@ -429,10 +429,10 @@ The document will guide the next stages of system design, implementation, and te
 
 ---
 
-**End of Document**
+*End of Document**
 
-Project: QueueWise 
-Document: Software Requirements Specification
-Document ID: QW-BA-005
-Document Version: 1.0
-Document Status: Initial Draft
+Project: QueueWise
+Document: Software Requirements Specification  
+Document ID: QW-BA-005  
+Version: 1.0  
+Status: Initial Draft
