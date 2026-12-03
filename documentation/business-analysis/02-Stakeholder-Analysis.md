@@ -8,9 +8,12 @@
 | Project Name | QueueWise |
 | Document Name | Stakeholder Analysis |
 | Document ID | QW-BA-002 |
+| Project Type | Cross-Platform Mobile Application and Web-Based Management System |
 | Project Domain | Healthcare – Hospitals and Clinics |
 | Project Category | Individual Portfolio Project |
 | Project Role | Business Analyst and Software Developer |
+| Project Status | Planning and Requirements Analysis |
+| Development Approach | Agile-Inspired Iterative Development |
 | Prepared By | Parami Sandarenu Perera |
 | Document Version | 1.0 |
 | Document Status | Initial Draft |
