@@ -23,281 +23,337 @@
 
 ## 1. Introduction
 
-Stakeholder analysis is an important Business Analysis activity used to identify individuals or groups who may affect, influence, or be affected by a proposed system.
+Stakeholder analysis is an important business analysis activity used to identify individuals or groups who may influence, use, or be affected by a proposed system.
 
-This document identifies the potential stakeholders of QueueWise and describes their responsibilities, interests, expectations, and possible involvement in the system.
+The purpose of this document is to identify the potential stakeholders of QueueWise, understand their responsibilities and interests, and determine how their needs can be considered during system development.
 
-QueueWise is an individual portfolio project. Therefore, the stakeholders identified in this document are hypothetical stakeholder groups based on the proposed hospital and clinic environment.
+QueueWise is proposed as a digital appointment and queue management system consisting of a patient mobile application, a staff web dashboard, an administrator dashboard, backend services, and a waiting-time estimation component.
 
-No actual hospital employees, patients, or healthcare organizations have been interviewed or consulted.
+Since this is an individual portfolio project without access to an actual hospital environment, the stakeholders identified in this document are hypothetical stakeholder profiles based on the proposed system scope.
+
+No actual stakeholder interviews, surveys, or consultations have been conducted.
 
 ## 2. Stakeholder Identification
 
-The proposed QueueWise system has the following primary and secondary stakeholders.
+The potential stakeholders are divided into primary stakeholders, secondary stakeholders, and the project stakeholder.
 
 ### 2.1 Primary Stakeholders
 
-| Stakeholder | Description |
-|---|---|
-| Patients | Individuals who use the mobile application to book appointments and monitor queue information. |
-| Receptionists | Hospital or clinic staff who manage appointments and patient queues. |
-| Doctors and Healthcare Staff | Healthcare professionals who may need access to relevant patient queue information. |
-| Hospital Administrators | Individuals responsible for monitoring and managing hospital or clinic operations. |
+Primary stakeholders are the individuals who are expected to interact directly with the proposed system or use its main functionality.
+
+| Stakeholder ID | Stakeholder | Description |
+|---|---|---|
+| STK-01 | Patients | Individuals who use the mobile application to browse healthcare facilities, request appointments, check in, and monitor queue information. |
+| STK-02 | Receptionists | Staff members who manage appointment information, patient arrivals, check-ins, and queue entries. |
+| STK-03 | Doctors / Healthcare Staff | Healthcare personnel who may view relevant queue information and update service progress according to their permissions. |
+| STK-04 | Hospital Administrators | Individuals responsible for overseeing facility operations and monitoring system-related information. |
 
 ### 2.2 Secondary Stakeholders
 
-| Stakeholder | Description |
-|---|---|
-| System Administrators | Individuals responsible for managing system users, permissions, and configurations. |
-| IT Support Personnel | Individuals responsible for technical support and system maintenance. |
-| Healthcare Facility Management | Management personnel interested in operational performance and service efficiency. |
+Secondary stakeholders support the operation, administration, or maintenance of the proposed system.
+
+| Stakeholder ID | Stakeholder | Description |
+|---|---|---|
+| STK-05 | System Administrators | Individuals responsible for managing user accounts, permissions, and system configuration. |
+| STK-06 | IT Support Personnel | Personnel responsible for technical support, troubleshooting, and system maintenance. |
+| STK-07 | Healthcare Facility Management | Management personnel interested in operational information, queue activity, and service performance. |
 
 ### 2.3 Project Stakeholder
 
-| Stakeholder | Description |
-|---|---|
-| Project Owner/Developer | The individual responsible for requirements analysis, system design, development, testing, and documentation. |
+| Stakeholder ID | Stakeholder | Description |
+|---|---|---|
+| STK-08 | Project Owner / Developer | The individual responsible for business analysis, requirements documentation, UI/UX design, development, testing, and project maintenance. |
+
+The project owner also performs the Business Analyst and Software Developer roles.
 
 ## 3. Stakeholder Roles, Needs, and Expectations
 
 ### 3.1 Patients
 
-**Role:** End users of the patient mobile application.
+**Role:** Primary users of the patient mobile application.
 
-**Needs and Expectations:**
+**Responsibilities and interactions:**
 
-- Easy account registration and login.
-- Access to appointment information.
-- Convenient appointment booking.
-- Ability to view queue position.
-- Estimated waiting-time information.
-- Notifications about relevant appointment or queue updates.
-- A simple and accessible mobile interface.
+- Register and log in to the application.
+- Manage personal profile information.
+- Browse available healthcare facilities and departments.
+- View healthcare services and appointment availability.
+- Request and manage appointments.
+- Check in for eligible appointments.
+- View digital queue tickets.
+- Monitor queue position and ticket status.
+- View estimated waiting times.
+- Receive relevant notifications.
+- View appointment history.
+- Submit feedback.
 
-**System Interaction:** Patients will primarily interact with the QueueWise mobile application.
+**Needs and expectations:**
+
+- Simple and understandable mobile interface.
+- Convenient appointment management.
+- Clear queue position and status information.
+- Accessible waiting-time estimates.
+- Timely notifications.
+- Protection of personal information.
 
 ### 3.2 Receptionists
 
-**Role:** Staff members responsible for appointment and queue administration.
+**Role:** Operational users who support appointment and queue management.
 
-**Needs and Expectations:**
+**Responsibilities and interactions:**
 
-- View scheduled appointments.
-- Register or manage queue entries where permitted.
-- Update patient queue status.
-- Monitor waiting patients.
-- Manage service counters.
-- Access organized and up-to-date queue information.
+- Access the staff dashboard.
+- View appointment information.
+- Manage patient arrivals.
+- Confirm eligible patient check-ins.
+- Manage queue entries.
+- Update permitted queue statuses.
+- Monitor queue activity.
 
-**System Interaction:** Receptionists will primarily use the staff management dashboard.
+**Needs and expectations:**
 
-### 3.3 Doctors and Healthcare Staff
+- Clear appointment and queue information.
+- Efficient patient check-in functionality.
+- Easy-to-use queue management tools.
+- Accurate display of current queue information.
+- Appropriate access permissions.
 
-**Role:** Healthcare professionals who may use relevant queue information to support service coordination.
+### 3.3 Doctors / Healthcare Staff
 
-**Needs and Expectations:**
+**Role:** Healthcare personnel who may interact with queue information during service delivery.
 
-- View relevant queue information.
-- Monitor patients waiting for their services.
-- Access updated service information.
-- Use a clear and organized interface.
+**Responsibilities and interactions:**
 
-**System Interaction:** Healthcare staff may access a relevant dashboard or queue view, depending on their assigned permissions.
+- Access relevant queue information.
+- View patients awaiting service.
+- Monitor queue progress.
+- Update service progress where authorised.
+
+**Needs and expectations:**
+
+- Clear and up-to-date queue information.
+- Easy access to relevant operational details.
+- Minimal unnecessary administrative work.
+- Appropriate restrictions on access to patient information.
 
 ### 3.4 Hospital Administrators
 
-**Role:** Individuals responsible for overseeing system-supported operational activities.
+**Role:** Users responsible for administrative oversight.
 
-**Needs and Expectations:**
+**Responsibilities and interactions:**
 
-- Monitor appointment activities.
-- View queue performance information.
-- Monitor service counter activities.
-- Access analytical reports.
-- Review operational statistics.
-- Manage relevant system settings.
+- Access the administrator dashboard.
+- Monitor operational summaries.
+- Manage healthcare facilities and departments.
+- Review basic analytics and reports.
+- Oversee staff access where authorised.
 
-**System Interaction:** Administrators will use the administrator dashboard.
+**Needs and expectations:**
+
+- Clear operational information.
+- Centralised administrative functions.
+- Reliable reporting information.
+- Secure access to management features.
 
 ### 3.5 System Administrators
 
-**Role:** Individuals responsible for managing system access and configuration.
+**Role:** Users responsible for managing system access and configuration.
 
-**Needs and Expectations:**
+**Responsibilities and interactions:**
 
 - Manage user accounts.
-- Assign user roles and permissions.
-- Monitor system access.
-- Maintain system configurations.
-- Support secure system operation.
+- Assign and maintain user roles.
+- Review access permissions.
+- Support system configuration.
+- Assist with account-related issues.
 
-**System Interaction:** System administrators will use administrative system functions.
+**Needs and expectations:**
+
+- Secure administrative controls.
+- Clear account management functionality.
+- Reliable authentication and authorisation.
+- Appropriate system monitoring capabilities.
 
 ### 3.6 IT Support Personnel
 
-**Role:** Individuals responsible for technical support and maintenance.
+**Role:** Technical support personnel who may assist with system operation and maintenance.
 
-**Needs and Expectations:**
+**Responsibilities and interactions:**
 
-- Access relevant technical information.
-- Identify and troubleshoot system issues.
+- Investigate technical problems.
+- Assist with troubleshooting.
 - Support system maintenance.
-- Monitor technical performance where supported.
+- Monitor technical issues where appropriate.
 
-**System Interaction:** IT support personnel may use authorized technical and administrative functions.
+**Needs and expectations:**
+
+- Maintainable system architecture.
+- Clear technical documentation.
+- Understandable error information.
+- Reliable backend services.
 
 ### 3.7 Healthcare Facility Management
 
-**Role:** Management personnel interested in operational performance.
+**Role:** Management personnel interested in the operational performance of healthcare facilities.
 
-**Needs and Expectations:**
+**Responsibilities and interactions:**
 
-- Understand queue-related operational trends.
-- Review appointment and service statistics.
-- Identify potential operational bottlenecks.
-- Access summarized reports.
+- Review operational summaries.
+- Monitor queue activity.
+- Consider service performance information.
+- Review available reports.
 
-**System Interaction:** Management personnel may use read-only analytical dashboards and reports.
+**Needs and expectations:**
 
-### 3.8 Project Owner/Developer
+- Useful operational analytics.
+- Understandable reports.
+- Reliable information.
+- Appropriate access to management-level data.
 
-**Role:** Individual responsible for the complete portfolio project.
+### 3.8 Project Owner / Developer
+
+**Role:** Individual responsible for analysing, designing, developing, testing, and maintaining QueueWise.
 
 **Responsibilities:**
 
-- Identify and document proposed business requirements.
-- Analyze stakeholder needs.
-- Define system scope.
-- Prepare functional and non-functional requirements.
-- Design system workflows and architecture.
-- Develop the application and its components.
-- Implement the waiting-time prediction component.
-- Conduct software testing.
-- Maintain project documentation.
+- Identify and document project requirements.
+- Define business processes and system workflows.
+- Prepare user stories and acceptance criteria.
+- Maintain the requirements traceability matrix.
+- Design the system and database.
+- Develop the mobile application and web dashboard.
+- Implement backend services and APIs.
+- Develop and evaluate the waiting-time estimation component.
+- Perform software testing.
+- Maintain GitHub documentation.
+
+**Needs and expectations:**
+
+- Clear and manageable project scope.
+- Consistent requirements documentation.
+- Suitable free or free-tier development tools.
+- A maintainable implementation approach.
+- A testable and demonstrable final prototype.
 
 ## 4. Stakeholder Interest and Influence Analysis
 
-Stakeholders can be analyzed based on their potential level of interest in the system and their potential influence over its operation.
+Stakeholder interest represents how much a stakeholder may be affected by or interested in the proposed system.
 
-The following assessment is a proposed analysis based on the expected responsibilities of each stakeholder group.
+Stakeholder influence represents the potential ability of a stakeholder to affect project decisions, requirements, implementation, or system operation.
 
-| Stakeholder | Interest | Influence | Reason |
+The following assessments are preliminary estimates for the proposed prototype, not results of actual stakeholder consultation.
+
+| Stakeholder | Interest Level | Influence Level | Reason |
 |---|---|---|---|
-| Patients | High | Medium | Directly use the system and depend on its information. |
-| Receptionists | High | High | Directly manage appointments and queue activities. |
-| Doctors and Healthcare Staff | Medium | High | Their service activities may be affected by queue information. |
-| Hospital Administrators | High | High | Responsible for operational oversight and management. |
-| System Administrators | High | High | Manage user access and system configuration. |
+| Patients | High | Medium | Depend on the mobile application for appointment and queue information. |
+| Receptionists | High | High | Directly interact with appointment and queue management workflows. |
+| Doctors / Healthcare Staff | Medium | Medium | May depend on queue information during service delivery. |
+| Hospital Administrators | High | High | Require administrative oversight and operational information. |
+| System Administrators | Medium | High | Control user access and system configuration. |
 | IT Support Personnel | Medium | Medium | Support technical operation and maintenance. |
-| Healthcare Facility Management | High | High | Interested in service efficiency and operational performance. |
-| Project Owner/Developer | High | High | Responsible for project decisions and implementation. |
+| Healthcare Facility Management | High | High | Interested in operational performance and reporting. |
+| Project Owner / Developer | High | High | Responsible for project decisions and implementation. |
 
 ## 5. Power–Interest Analysis
 
-A Power–Interest Matrix is used to group stakeholders according to their potential influence and interest.
+The Power–Interest Matrix is used to determine how different stakeholder groups should be considered during project planning and development.
 
 ### 5.1 Manage Closely
 
-**Stakeholders:**
+These stakeholders have relatively high influence and high interest.
 
-- Receptionists
-- Hospital Administrators
-- System Administrators
-- Healthcare Facility Management
-- Project Owner/Developer
-
-**Proposed Approach:**
-
-These stakeholders have high potential influence and high interest. Their requirements and concerns should receive significant attention during system planning and design.
+| Stakeholder | Reason |
+|---|---|
+| Receptionists | Important users of appointment and queue management functions. |
+| Hospital Administrators | Influence administrative requirements and operational expectations. |
+| System Administrators | Responsible for access management and system administration. |
+| Healthcare Facility Management | Interested in operational information and system outcomes. |
+| Project Owner / Developer | Directly responsible for all project activities. |
 
 ### 5.2 Keep Satisfied
 
-**Stakeholders:**
+These stakeholders may have significant influence but may not interact with every system feature.
 
-- Doctors and Healthcare Staff
-
-**Proposed Approach:**
-
-Their operational needs should be considered when designing queue information and dashboard functionality.
+| Stakeholder | Reason |
+|---|---|
+| Doctors / Healthcare Staff | Need relevant queue information and suitable operational workflows. |
 
 ### 5.3 Keep Informed
 
-**Stakeholders:**
+These stakeholders are expected to have high interest in the system but comparatively limited influence over its technical design.
 
-- Patients
-
-**Proposed Approach:**
-
-The system should provide clear information about appointments, queue positions, estimated waiting times, and relevant updates.
+| Stakeholder | Reason |
+|---|---|
+| Patients | Depend on clear appointment and queue functionality. |
 
 ### 5.4 Monitor
 
-**Stakeholders:**
+These stakeholders may provide supporting services and technical assistance.
 
-- IT Support Personnel
-
-**Proposed Approach:**
-
-Technical support and maintenance requirements should be considered during development and system design.
-
-Note: This classification is an initial hypothetical assessment and may change in a real implementation depending on the organization and stakeholder responsibilities.
+| Stakeholder | Reason |
+|---|---|
+| IT Support Personnel | May be involved in troubleshooting and maintenance activities. |
 
 ## 6. Stakeholder Communication Plan
 
-The following communication plan describes possible communication methods for a real QueueWise implementation.
+The following communication plan describes proposed communication methods for a future real-world implementation.
 
-These activities are proposed and have not been conducted as part of this individual portfolio project.
+These activities have not been conducted as part of the current individual portfolio project.
 
-| Stakeholder | Proposed Communication Method | Purpose |
-|---|---|---|
-| Patients | Mobile application notifications and user guidance | Provide appointment and queue updates. |
-| Receptionists | Training sessions and system demonstrations | Explain appointment and queue management functions. |
-| Doctors and Healthcare Staff | System demonstrations and feedback sessions | Review relevant queue information and workflows. |
-| Hospital Administrators | Progress reports and dashboard demonstrations | Review system capabilities and reports. |
-| System Administrators | Technical documentation and configuration guidance | Explain system administration functions. |
-| IT Support Personnel | Technical documentation and troubleshooting guidance | Support maintenance and issue resolution. |
-| Healthcare Facility Management | Analytical reports and review meetings | Present operational information. |
+| Stakeholder | Proposed Communication Method | Information to Communicate | Proposed Frequency |
+|---|---|---|---|
+| Patients | App notifications and user guidance | Appointment confirmations, queue updates, and system instructions. | When relevant events occur |
+| Receptionists | Staff dashboard and training materials | Appointment and queue management procedures. | During operational use and training |
+| Doctors / Healthcare Staff | Dashboard guidance and operational instructions | Queue information and service progress. | When relevant |
+| Hospital Administrators | Management reports and review meetings | Operational summaries and system performance. | Periodically |
+| System Administrators | Administrative dashboard and technical documentation | Account management and access control information. | When required |
+| IT Support Personnel | Technical documentation and support records | System errors, maintenance, and troubleshooting information. | When required |
+| Healthcare Facility Management | Reports and management summaries | Queue activity and operational analytics. | Periodically |
+| Project Owner / Developer | Project documentation and Jira backlog | Requirements, development progress, defects, and project decisions. | Throughout development |
 
 ## 7. Stakeholder Requirements Summary
 
-The following initial stakeholder requirements are identified for the proposed system.
+The following stakeholder requirements identify the main expectations that should be considered during system development.
 
 | Requirement ID | Stakeholder | Requirement |
 |---|---|---|
-| STK-01 | Patients | The system should allow patients to register and log in. |
-| STK-02 | Patients | The system should allow patients to book and view appointments. |
-| STK-03 | Patients | The system should display the patient's queue position. |
-| STK-04 | Patients | The system should provide estimated waiting-time information. |
-| STK-05 | Receptionists | The system should allow authorized staff to manage appointments and queues. |
-| STK-06 | Receptionists | The system should support queue status updates. |
-| STK-07 | Doctors and Healthcare Staff | The system should provide access to relevant queue information. |
-| STK-08 | Hospital Administrators | The system should provide appointment and queue statistics. |
-| STK-09 | System Administrators | The system should support user and role management. |
-| STK-10 | IT Support Personnel | The system should support appropriate technical maintenance activities. |
-| STK-11 | Healthcare Facility Management | The system should provide analytical information about queue activities. |
-
-These requirements are preliminary and will be refined during detailed requirements analysis.
+| STKR-01 | Patients | The system should allow patients to register and authenticate securely. |
+| STKR-02 | Patients | The system should allow patients to browse healthcare facilities and departments. |
+| STKR-03 | Patients | The system should allow patients to request and manage appointments. |
+| STKR-04 | Patients | The system should provide digital queue ticket information. |
+| STKR-05 | Patients | The system should display queue position, status, and estimated waiting time. |
+| STKR-06 | Patients | The system should allow patients to view appointment history and submit feedback. |
+| STKR-07 | Receptionists | The system should support patient check-in and queue entry management. |
+| STKR-08 | Receptionists | The system should allow authorised staff to update queue and service-counter statuses. |
+| STKR-09 | Doctors / Healthcare Staff | The system should provide access to relevant queue information according to assigned permissions. |
+| STKR-10 | Hospital Administrators | The system should support facility, department, and staff administration. |
+| STKR-11 | System Administrators | The system should support user account and role management. |
+| STKR-12 | Healthcare Facility Management | The system should provide basic operational analytics and reports. |
+| STKR-13 | IT Support Personnel | The system should be maintainable and provide understandable technical error information. |
+| STKR-14 | Project Owner / Developer | The system should have clear, documented, and testable requirements. |
 
 ## 8. Stakeholder Analysis Limitations
 
-This stakeholder analysis has been prepared for an individual academic and professional portfolio project.
+The stakeholder analysis has been prepared using the proposed QueueWise project scope and hypothetical healthcare system roles.
 
 The following limitations apply:
 
-- Stakeholders have been identified based on the proposed healthcare system domain.
-- No actual patients or hospital employees have been interviewed.
-- No surveys or stakeholder consultation sessions have been conducted.
-- Stakeholder needs and expectations are based on hypothetical scenarios and reasonable project assumptions.
-- Stakeholder influence and interest levels are preliminary assessments.
-- The analysis may require modification if the system is implemented in a real healthcare organization.
+- No actual hospital stakeholders have been interviewed.
+- No surveys or stakeholder workshops have been conducted.
+- Stakeholder interest and influence levels are preliminary estimates.
+- Stakeholder expectations are based on the proposed system functionality.
+- Actual hospital responsibilities and operational procedures may differ.
+- The communication plan describes proposed future activities rather than completed activities.
+
+If the system is considered for real-world implementation, stakeholder consultation and requirements validation will be necessary.
 
 ## 9. Conclusion
 
-This document identifies the potential stakeholders of QueueWise and outlines their expected roles, needs, interests, and requirements.
+This document identifies the potential stakeholders of QueueWise and describes their expected roles, responsibilities, interests, and requirements.
 
-The analysis provides an initial foundation for further Business Analysis activities, including business requirements identification, process analysis, and software requirements specification.
+The analysis provides a foundation for the Business Requirements Document, Software Requirements Specification, user stories, use cases, and requirements traceability activities.
 
-Understanding these stakeholder groups will help guide the design and development of a system that considers the different needs of patients, healthcare staff, administrators, and technical personnel.
+By considering patient, staff, administrative, and technical stakeholder needs, the project can maintain a clear direction while developing a functional and maintainable prototype.
 
 ---
 
