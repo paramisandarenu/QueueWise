@@ -16,7 +16,7 @@
 | Development Approach | Agile-Inspired Iterative Development |
 | Prepared By | Parami Sandarenu Perera |
 | Document Version | 1.0 |
-| Document Status | Initial Draft |
+| Document Status | Draft |
 | Date Prepared | 03 December 2026 |
 
 ---

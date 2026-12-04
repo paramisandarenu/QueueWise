@@ -12,7 +12,7 @@
 | Prepared By | Parami Sandarenu Perera |
 | Role | Business Analyst and Software Developer |
 | Version | 1.0 |
-| Status | Proposed |
+| Status | Draft |
 | Date Prepared | 05 December 2026 |
 
 ---
