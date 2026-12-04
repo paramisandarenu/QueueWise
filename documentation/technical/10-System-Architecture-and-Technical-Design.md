@@ -85,9 +85,10 @@ flowchart TB
     API --> AUTH[Authentication and Authorisation]
     API --> DB[(PostgreSQL Database)]
     API --> RT[Realtime Communication]
-    API --> WT[Waiting-Time Estimation]
+    API --> WT[Python Estimation API - FastAPI]
 
     WT --> DB
+    WT --> ML[Optional ML Model - Later Enhancement]
     RT --> MA
     RT --> SD
 
@@ -104,7 +105,9 @@ flowchart TB
 | Authentication Services | Handles user authentication and access permissions. |
 | Database | Stores user, facility, department, appointment, queue, and related information. |
 | Realtime Services | Supports updates to queue and appointment information. |
-| Waiting-Time Estimation Component | Calculates approximate waiting times using available queue information. |
+| Python Waiting-Time Estimation Component | Processes queue-related inputs and calculates approximate waiting times using an initial baseline method. |
+| Prediction API | Exposes the Python estimation component through FastAPI so the main backend can request estimates. |
+| Machine-Learning Model (Later Enhancement) | Provides an optional advanced estimation method after a baseline has been implemented and evaluated. |
 | Notification Services | Supports relevant appointment and queue notifications. |
 
 ---
@@ -179,9 +182,9 @@ The main client-side layers will include:
 
 The backend will provide shared services for the mobile application and staff dashboard.
 
-Supabase will be used as the proposed backend platform.
+Supabase will be used as the proposed backend platform for authentication, PostgreSQL database management, and realtime communication.
 
-It provides services that support authentication, PostgreSQL database management, and realtime communication.
+A separate Python-based waiting-time estimation component will process queue-related inputs. The component will be exposed through a FastAPI service so the main backend can send estimation requests and receive approximate results. Supabase and the Python prediction service will therefore have separate responsibilities.
 
 ### 4.2 Backend Responsibilities
 
@@ -210,9 +213,13 @@ The backend will be responsible for:
 | Supabase Authentication | User authentication |
 | Supabase Realtime | Live data updates |
 | Supabase Row Level Security | Database access control |
-| TypeScript | Client-side application development |
+| TypeScript | Mobile and web client-side application development |
+| Python | Waiting-time estimation component |
+| FastAPI | API interface for the Python estimation component |
+| Pandas | Optional data preparation for estimation experiments |
+| Scikit-learn | Later machine-learning model development and evaluation |
 
-Additional backend functions may be introduced when required by the implemented features.
+The initial Python component will implement a baseline estimation method. Scikit-learn will be used if and when the later machine-learning enhancement is developed. Additional backend functions may be introduced when required by the implemented features.
 
 ---
 
@@ -496,61 +503,85 @@ The backend will validate queue status changes to prevent invalid workflow trans
 
 ### 8.1 Overview
 
-QueueWise will include a waiting-time estimation component to provide patients with an approximate indication of how long they may need to wait.
+QueueWise will include a Python-based waiting-time estimation component. It will process available queue-related information and return approximate waiting-time estimates for display in the patient mobile application.
 
-The initial implementation will use a simple, explainable calculation based on available queue information.
+The initial implementation will use a baseline estimation method. This provides a working estimation feature without making the first version dependent on a trained machine-learning model. The Python component will be exposed through a FastAPI service for communication with the main backend.
 
-Advanced machine learning functionality may be introduced as a later enhancement.
+Advanced machine-learning techniques may be developed and evaluated as an enhancement after the baseline component is working.
 
 ### 8.2 Required Information
 
-The estimation component may use:
+The estimation component may use available information such as:
 
 - Number of eligible patients ahead in the queue.
+- Number of active service counters.
 - Average service duration.
-- Current queue status.
-- Available service counter information.
-- Recent queue processing information, when available.
+- Current queue status and activity.
+- Time-related information, where relevant.
+- Historical queue records available for estimation experiments.
 
-### 8.3 Initial Estimation Approach
+The component will validate the required inputs before calculating an estimate. If required information is missing or invalid, it will return an appropriate unavailable or error response rather than an unsupported estimate.
 
-The initial implementation may calculate an approximate waiting time using:
+### 8.3 Initial Baseline Estimation Approach
 
-**Estimated Waiting Time = Number of Patients Ahead × Average Service Duration**
+The initial Python implementation will establish a simple, explainable baseline calculation. A basic example is:
 
-For example, if there are four patients ahead and the assumed average service duration is ten minutes:
+**Estimated Waiting Time = Number of Eligible Patients Ahead × Average Service Duration**
+
+For example, if four eligible patients are ahead and the assumed average service duration is ten minutes:
 
 Estimated waiting time = 4 × 10 = 40 minutes.
 
-This calculation is a simplified estimate. Actual waiting times may differ because of changes in service duration, queue activity, or service availability.
+Where multiple service counters or additional queue information are available, the calculation may be refined to account for those inputs. The exact calculation rules will be implemented and tested consistently with the available data.
 
-### 8.4 Estimation Workflow
+This is an approximate estimate, not a guaranteed service time. Actual waiting times may differ because of changes in service duration, queue activity, staff availability, or other operational conditions.
+
+### 8.4 Prediction API and Estimation Workflow
+
+The Python estimation component will be exposed through a FastAPI service. The main backend will send the required queue-related inputs to the API. The API will validate the inputs, run the available estimation method, and return the result or an appropriate error response.
+
+The proposed workflow is:
 
 ```mermaid
 flowchart TD
-    A[Queue Information Retrieved] --> B[Validate Required Inputs]
-    B --> C{Inputs Valid?}
-    C -->|Yes| D[Calculate Approximate Waiting Time]
-    D --> E[Return Estimated Time]
-    E --> F[Display Estimate to Patient]
-    C -->|No| G[Return Unavailable Message]
-    G --> F
+    A[Backend Retrieves Queue Information] --> B[Send Inputs to FastAPI]
+    B --> C[Validate Inputs in Python]
+    C --> D{Inputs Valid?}
+    D -->|Yes| E[Run Baseline Estimation Method]
+    E --> F[Return Approximate Estimate]
+    F --> G[Backend Provides Estimate to Patient App]
+    D -->|No| H[Return Validation or Unavailable Response]
+    H --> I[Backend Provides Fallback Message]
 ```
 
-### 8.5 Future Enhancement
+The component will support the following processing responsibilities:
 
-After the initial working version is completed, the estimation component may be enhanced using Python and machine learning techniques.
+1. Receive supported queue-related input information.
+2. Validate the received input.
+3. Process the input using the available baseline estimation method or, later, a trained model.
+4. Return an approximate waiting-time estimate when processing succeeds.
+5. Return an appropriate error response when processing is unsuccessful.
 
-Potential future technologies include:
+### 8.5 Machine-Learning Enhancement
+
+After the baseline Python estimation component and its API integration are working, a machine-learning model may be developed and evaluated as an enhancement. Potential technologies include:
 
 - Python
-- Pandas
-- Scikit-learn
-- FastAPI
+- Pandas for data preparation
+- Scikit-learn for model development and evaluation
+- Random Forest Regression or another suitable regression approach, if justified by the available data
 
-Any future model will require suitable training and evaluation data. Synthetic data may be used for portfolio demonstration, but its results must not be presented as validated real-world healthcare performance.
+Synthetic queue datasets may be used for development and demonstration. The model may be compared with the baseline method using appropriate evaluation measures, such as Mean Absolute Error (MAE) and Root Mean Squared Error (RMSE), and R-squared where appropriate.
 
-Waiting-time estimates will be clearly identified as approximate.
+Evaluation results will only describe performance on the datasets and test conditions used. Synthetic-data results must not be presented as evidence of real-world hospital prediction accuracy.
+
+The machine-learning model is an enhancement to the initial Python-based estimation component; it does not replace the requirement to implement the baseline estimation method and FastAPI integration.
+
+### 8.6 Estimate Updates and Limitations
+
+When relevant queue information changes, the backend will request or trigger an updated estimate as appropriate. The patient application will display the latest available estimate and identify it as approximate.
+
+If the prediction API is unavailable, an input is invalid, or estimation fails, the system will display an appropriate fallback message. QueueWise will not make medical decisions or prioritise patients based on medical urgency.
 
 ---
 
@@ -631,7 +662,7 @@ Supabase client libraries and supported backend interfaces will be used for comm
 | Appointment Management | Retrieve, create, and manage appointment records. |
 | Patient Check-In | Validate and record eligible check-ins. |
 | Queue Management | Retrieve and update queue information. |
-| Waiting-Time Estimation | Calculate and retrieve approximate waiting times. |
+| Waiting-Time Estimation | The backend sends validated queue-related inputs to the Python FastAPI service and receives an approximate estimate or an appropriate error response. |
 | Notification Management | Retrieve relevant notification records. |
 | Feedback Management | Submit and retrieve permitted feedback information. |
 
@@ -738,15 +769,17 @@ The following technologies are proposed for implementing QueueWise.
 | Authentication | Supabase Authentication | User authentication |
 | Realtime | Supabase Realtime | Live information updates |
 | Database Security | Supabase RLS | Data access restrictions |
-| Future AI/ML | Python and Scikit-learn | Waiting-time estimation enhancement |
-| Future API | FastAPI | Optional Python model API |
+| Estimation Component | Python | Initial baseline waiting-time estimation |
+| Prediction API | FastAPI | Exposes the Python estimation component to the main backend |
+| Data Preparation | Pandas | Supports later estimation and machine-learning experiments |
+| Machine Learning Enhancement | Scikit-learn | Later model development and evaluation |
 | UI/UX Design | Figma | Interface design |
 | Version Control | Git | Source code management |
 | Code Hosting | GitHub | Project repository |
 | Project Management | Jira | Task and backlog management |
 | Diagram Design | Draw.io | System and process diagrams |
 
-The initial implementation will prioritise the core mobile application and its required backend functionality.
+The initial implementation will include the Python-based baseline waiting-time estimation component and its FastAPI integration, as described in the project requirements. Advanced machine-learning model development and evaluation will follow after the baseline component is working.
 
 Additional technologies will only be introduced when they are needed by implemented features.
 
@@ -817,7 +850,9 @@ QueueWise/
 │   └── Backend configuration and supporting files
 │
 ├── ai-engine/
-│   └── Future waiting-time estimation enhancements
+│   ├── Python waiting-time estimation component
+│   ├── FastAPI service
+│   └── Later machine-learning experiments
 │
 ├── screenshots/
 │   └── Application screenshots
@@ -828,7 +863,7 @@ QueueWise/
 
 The folders will contain the relevant implementation files as development progresses.
 
-The `ai-engine` directory is reserved for future enhancements and does not need to be implemented before the initial MVP.
+The `ai-engine` directory will contain the initial Python-based baseline estimation component and FastAPI service. Advanced machine-learning experiments can be added to this directory later, after the baseline estimation feature is implemented.
 
 ### 15.4 Code Organisation
 
@@ -962,4 +997,4 @@ This technical design will serve as a reference during the development of QueueW
 |---|---|
 | Document ID | QW-TECH-001 |
 | Version | 1.0 |
-| Status | Proposed |
+| Status | Draft |

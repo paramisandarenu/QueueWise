@@ -877,4 +877,4 @@ These user stories will be used in the Use Case Specifications, Requirements Tra
 |---|---|
 | Document ID | QW-BA-006 |
 | Document Version | 1.0 |
-| Document Status | Initial Draft |
+| Document Status | Draft |

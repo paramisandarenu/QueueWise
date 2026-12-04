@@ -339,4 +339,4 @@ The documented process models provide a foundation for software requirements, us
 |---|---|
 | Document ID | QW-BA-004 |
 | Document Version | 1.0 |
-| Document Status | Initial Draft |
+| Document Status | Draft |

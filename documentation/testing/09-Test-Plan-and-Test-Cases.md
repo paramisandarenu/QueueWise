@@ -1344,4 +1344,4 @@ All test cases will be updated with actual results only after the corresponding 
 |---|---|
 | Document ID | QW-TEST-001 |
 | Document Version | 1.0 |
-| Document Status | Initial Draft |
+| Document Status | Draft |

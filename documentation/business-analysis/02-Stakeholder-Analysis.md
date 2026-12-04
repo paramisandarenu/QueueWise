@@ -363,4 +363,4 @@ By considering patient, staff, administrative, and technical stakeholder needs, 
 |---|---|
 | Document ID | QW-BA-002 |
 | Document Version | 1.0 |
-| Document Status | Initial Draft |
+| Document Status | Draft |

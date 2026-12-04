@@ -1353,4 +1353,4 @@ Together with the Project Brief, Stakeholder Analysis, Business Requirements Doc
 |---|---|
 | Document ID | QW-BA-007 |
 | Document Version | 1.0 |
-| Document Status | Initial Draft |
+| Document Status | Draft |

@@ -494,4 +494,4 @@ These requirements will guide user story preparation, use case specifications, t
 |---|---|
 | Document ID | QW-BA-005 |
 | Document Version | 1.0 |
-| Document Status | Initial Draft |
+| Document Status | Draft |

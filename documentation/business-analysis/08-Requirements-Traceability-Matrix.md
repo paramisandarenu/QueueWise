@@ -386,4 +386,4 @@ The RTM will be updated when requirements change and as design, development, and
 |---|---|
 | Document ID | QW-BA-008 |
 | Document Version | 1.0 |
-| Document Status | Initial Draft |
+| Document Status | Draft |
