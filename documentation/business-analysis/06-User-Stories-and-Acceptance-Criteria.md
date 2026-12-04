@@ -27,601 +27,847 @@
 
 The purpose of this document is to define the user stories and acceptance criteria for the QueueWise system.
 
-User stories describe the expected system functionality from the perspective of different users. Acceptance criteria define the conditions that must be satisfied for each user story to be considered complete.
+User stories describe the functionality from the perspective of the people who will interact with the system. Acceptance criteria define the conditions that must be satisfied for each story to be considered complete.
 
-This document provides a foundation for Agile development planning, backlog management, implementation, and testing.
+This document translates the functional requirements in the Software Requirements Specification (SRS) into user-focused development items.
 
 ### 1.2 User Story Format
 
-QueueWise user stories follow this standard format:
+Each user story follows this format:
 
-**As a [user role], I want [functionality], so that [benefit].**
+> As a [user role], I want [functionality], so that [expected benefit].
 
-Each user story includes:
+### 1.3 Acceptance Criteria Format
 
-- A unique user story ID.
-- A user role.
-- A user story description.
-- Acceptance criteria.
-- Priority.
-- Related functional requirements.
+Acceptance criteria use clear, testable conditions. Where appropriate, the Given–When–Then format is used.
 
-### 1.3 Priority Classification
+- **Given:** The initial condition.
+- **When:** The action performed.
+- **Then:** The expected result.
+
+### 1.4 Priority Definitions
 
 | Priority | Description |
 |---|---|
-| High | Essential functionality for the initial system. |
-| Medium | Important functionality that can be implemented after essential features. |
-| Low | Additional functionality that may be considered later. |
+| Must Have | Essential for the initial functional prototype. |
+| Should Have | Important functionality that should be implemented where feasible. |
+| Could Have | Useful functionality that may be implemented depending on available time. |
 
----
+## 2. User Roles
 
-## 2. Epic Overview
+| Role ID | User Role | Description |
+|---|---|---|
+| ROLE-01 | Patient | Uses the mobile application to access appointments, check in, monitor queue information, and submit feedback. |
+| ROLE-02 | Receptionist | Manages appointments, patient check-ins, and queue entries. |
+| ROLE-03 | Doctor / Healthcare Staff | Views relevant queue information and updates service progress where authorised. |
+| ROLE-04 | Hospital Administrator | Manages healthcare facilities, departments, services, and operational information. |
+| ROLE-05 | System Administrator | Manages user accounts, roles, and access permissions. |
 
-An epic represents a larger area of system functionality containing multiple related user stories.
+## 3. Product Backlog Structure
+
+The QueueWise product backlog is organised into the following epics.
 
 | Epic ID | Epic Name | Description |
 |---|---|---|
-| EP-01 | User Authentication | Registration, login, logout, and profile management. |
-| EP-02 | Appointment Management | Appointment browsing, booking, viewing, and cancellation. |
-| EP-03 | Patient Check-In | Patient arrival confirmation and check-in management. |
-| EP-04 | Queue Management | Queue assignment, tracking, and status management. |
-| EP-05 | Waiting-Time Prediction | AI-based estimated waiting-time functionality. |
-| EP-06 | Notifications | Appointment and queue-related notifications. |
-| EP-07 | Staff Dashboard | Staff access to appointment and queue management features. |
-| EP-08 | Administration and Analytics | User administration, service management, and reporting. |
+| EP-01 | User Authentication and Profile Management | Patient registration, login, logout, and profile management. |
+| EP-02 | Healthcare Facility and Service Discovery | Browsing healthcare facilities, departments, and services. |
+| EP-03 | Appointment Management | Viewing appointment availability, requesting appointments, viewing history, and cancellations. |
+| EP-04 | Patient Check-In and Queue Management | Patient check-in, digital queue tickets, queue monitoring, and staff queue operations. |
+| EP-05 | Waiting-Time Estimation | Preparing prediction inputs, generating estimates, and handling prediction results. |
+| EP-06 | Notifications and Patient Feedback | Appointment notifications, queue notifications, and patient feedback. |
+| EP-07 | Staff Dashboard and Operations | Staff dashboard access, appointment summaries, queue summaries, and service-counter information. |
+| EP-08 | Administration and Analytics | Facility, department, service, staff, role, and analytics management. |
 
----
+## 4. User Stories and Acceptance Criteria
 
-## 3. User Stories and Acceptance Criteria
-
-### 3.1 Epic EP-01: User Authentication
+### EP-01: User Authentication and Profile Management
 
 #### US-01: Patient Registration
 
+| Field | Details |
+|---|---|
+| User Story ID | US-01 |
+| Epic | EP-01 – User Authentication and Profile Management |
+| User Role | Patient |
+| Priority | Must Have |
+| Related Requirements | FR-01 |
+
 **User Story**
 
-As a patient, I want to create an account so that I can use the QueueWise application.
+As a patient, I want to create an account so that I can access QueueWise patient services.
 
 **Acceptance Criteria**
 
-- Given that I am a new user, when I provide all required valid registration details, then the system should create my account.
-- Given that I enter an invalid email address, when I submit the registration form, then the system should display an appropriate validation message.
-- Given that I leave a required field empty, when I submit the form, then the system should request the missing information.
-- Given that the registration is successful, then the system should provide confirmation and allow me to access my account.
-
-**Priority:** High
-
-**Related Requirements:** FR-01
+1. Given a patient is on the registration screen, when valid required information is submitted, then the system shall create the patient account.
+2. Given required registration information is missing, when the patient submits the form, then the system shall display appropriate validation messages.
+3. Given an email address or other unique account identifier is already registered, when the patient attempts registration, then the system shall prevent duplicate account creation.
+4. Given registration is successful, when the account is created, then the system shall provide an appropriate confirmation.
 
 #### US-02: User Login
 
+| Field | Details |
+|---|---|
+| User Story ID | US-02 |
+| Epic | EP-01 – User Authentication and Profile Management |
+| User Role | Registered User |
+| Priority | Must Have |
+| Related Requirements | FR-02, FR-03 |
+
 **User Story**
 
-As a registered user, I want to log in so that I can access the features permitted for my account.
+As a registered user, I want to log in securely so that I can access the functions permitted for my account.
 
 **Acceptance Criteria**
 
-- Given that I have a registered account, when I enter valid credentials, then the system should allow me to log in.
-- Given that I enter incorrect credentials, then the system should display an appropriate error message.
-- Given that I successfully log in, then the system should direct me to the appropriate interface based on my role.
-- Given that I am not authenticated, then the system should prevent access to protected features.
-
-**Priority:** High
-
-**Related Requirements:** FR-02, FR-03, FR-05
+1. Given a registered user is on the login screen, when valid credentials are submitted, then the system shall authenticate the user.
+2. Given valid credentials are submitted, when authentication succeeds, then the system shall display the appropriate interface for the user's role.
+3. Given incorrect credentials are submitted, when authentication fails, then the system shall display an appropriate error message.
+4. Given required login fields are empty, when the user submits the form, then the system shall display validation messages.
 
 #### US-03: User Logout
 
-**User Story**
-
-As an authenticated user, I want to log out so that my account is no longer accessible through my active session.
-
-**Acceptance Criteria**
-
-- Given that I am logged in, when I select the logout option, then the system should end my authenticated session.
-- Given that I have logged out, when I attempt to access a protected page, then the system should require authentication.
-
-**Priority:** High
-
-**Related Requirements:** FR-04
-
-#### US-04: Profile Management
+| Field | Details |
+|---|---|
+| User Story ID | US-03 |
+| Epic | EP-01 – User Authentication and Profile Management |
+| User Role | Authenticated User |
+| Priority | Must Have |
+| Related Requirements | FR-04 |
 
 **User Story**
 
-As a registered patient, I want to view and update permitted profile information so that my account details remain accurate.
+As an authenticated user, I want to log out so that my account is no longer accessible through the active session.
 
 **Acceptance Criteria**
 
-- Given that I am logged in, when I open my profile, then the system should display my available profile information.
-- Given that I update valid editable information, when I save the changes, then the system should update my profile.
-- Given that I provide invalid information, then the system should display an appropriate validation message.
+1. Given a user has an active session, when the user selects the logout option, then the system shall terminate the active session.
+2. Given logout is successful, when the session ends, then the system shall redirect the user to the login screen or appropriate public screen.
+3. Given a user has logged out, when the user attempts to access a protected screen using the previous session, then the system shall require authentication.
+4. Given the user logs out, then the system shall not continue to display protected account information as an authenticated session.
 
-**Priority:** Medium
+#### US-04: Patient Profile Management
 
-**Related Requirements:** FR-06
-
----
-
-### 3.2 Epic EP-02: Appointment Management
-
-#### US-05: View Healthcare Services
+| Field | Details |
+|---|---|
+| User Story ID | US-04 |
+| Epic | EP-01 – User Authentication and Profile Management |
+| User Role | Patient |
+| Priority | Should Have |
+| Related Requirements | FR-06 |
 
 **User Story**
 
-As a patient, I want to view available healthcare services so that I can select the service I need.
+As a patient, I want to view and update my permitted profile information so that my account details remain accurate.
 
 **Acceptance Criteria**
 
-- Given that I open the appointment section, when available services exist, then the system should display them.
-- Given that no services are available, then the system should display an appropriate message.
-- The system should display relevant service information.
+1. Given a patient is authenticated, when the patient opens the profile section, then the system shall display the permitted profile information.
+2. Given a patient edits valid profile information, when the patient saves the changes, then the system shall update the relevant information.
+3. Given invalid information is entered, when the patient attempts to save, then the system shall display appropriate validation messages.
+4. A patient shall not be able to modify information that is restricted by the system.
 
-**Priority:** High
+### EP-02: Healthcare Facility and Service Discovery
 
-**Related Requirements:** FR-07
+#### US-05: Browse Healthcare Facilities
 
-#### US-06: View Available Appointment Slots
+| Field | Details |
+|---|---|
+| User Story ID | US-05 |
+| Epic | EP-02 – Healthcare Facility and Service Discovery |
+| User Role | Patient |
+| Priority | Must Have |
+| Related Requirements | FR-07 |
 
 **User Story**
 
-As a patient, I want to view available appointment dates and time slots so that I can choose a suitable appointment.
+As a patient, I want to browse available healthcare facilities so that I can select a suitable facility.
 
 **Acceptance Criteria**
 
-- Given that I select a healthcare service, when available appointment slots exist, then the system should display them.
-- Given that a time slot is unavailable, then the system should not allow me to select it.
-- Given that no appointment slots are available, then the system should display an appropriate message.
+1. Given a patient opens the facility browsing section, when available facility records exist, then the system shall display the available facilities.
+2. Given facility information is available, then the system shall display relevant details for each facility.
+3. Given no facilities are available, then the system shall display an appropriate empty-state message.
+4. The patient shall be able to select a facility to view its associated information.
 
-**Priority:** High
+#### US-06: Browse Departments and Services
 
-**Related Requirements:** FR-08
-
-#### US-07: Book an Appointment
+| Field | Details |
+|---|---|
+| User Story ID | US-06 |
+| Epic | EP-02 – Healthcare Facility and Service Discovery |
+| User Role | Patient |
+| Priority | Must Have |
+| Related Requirements | FR-08 |
 
 **User Story**
 
-As a patient, I want to book an appointment so that I can reserve a suitable time for a healthcare service.
+As a patient, I want to view departments and their associated services so that I can identify the appropriate service for my appointment request.
 
 **Acceptance Criteria**
 
-- Given that I select an available service, date, and time slot, when I confirm the booking, then the system should create an appointment.
-- Given that the selected slot becomes unavailable before confirmation, then the system should prevent the booking and request another selection.
-- Given that the booking is successful, then the system should generate a unique appointment reference.
-- The system should display the appointment confirmation.
+1. Given a patient has selected a healthcare facility, when the patient opens its department section, then the system shall display the departments associated with that facility.
+2. Given a department is selected, then the system shall display its available services.
+3. Given a facility has no available departments or services, then the system shall display an appropriate message.
+4. The system shall not display inactive or unavailable records as bookable services.
 
-**Priority:** High
+### EP-03: Appointment Management
 
-**Related Requirements:** FR-09, FR-10
+#### US-07: View Available Appointment Slots
 
-#### US-08: View Appointments
+| Field | Details |
+|---|---|
+| User Story ID | US-07 |
+| Epic | EP-03 – Appointment Management |
+| User Role | Patient |
+| Priority | Must Have |
+| Related Requirements | FR-09 |
 
 **User Story**
 
-As a patient, I want to view my appointments so that I can keep track of my scheduled visits.
+As a patient, I want to view available appointment slots so that I can choose a suitable appointment time.
 
 **Acceptance Criteria**
 
-- Given that I am logged in, when I open my appointments, then the system should display my relevant appointment records.
-- The system should display appointment dates, times, services, and statuses where available.
-- Given that I have no appointments, then the system should display an appropriate message.
+1. Given a patient has selected a valid facility, department, or service, when appointment availability is requested, then the system shall display the available slots.
+2. The system shall display relevant appointment date and time information.
+3. Unavailable or fully booked slots shall not be presented as available.
+4. Given no appointment slots are available, then the system shall display an appropriate message.
 
-**Priority:** High
+#### US-08: Request an Appointment
 
-**Related Requirements:** FR-11, FR-12
-
-#### US-09: Cancel an Appointment
+| Field | Details |
+|---|---|
+| User Story ID | US-08 |
+| Epic | EP-03 – Appointment Management |
+| User Role | Patient |
+| Priority | Must Have |
+| Related Requirements | FR-10, FR-11, FR-12 |
 
 **User Story**
 
-As a patient, I want to cancel an eligible appointment so that I can manage changes to my schedule.
+As a patient, I want to request an appointment using an available slot so that my appointment can be recorded in the system.
 
 **Acceptance Criteria**
 
-- Given that I have an eligible appointment, when I select the cancellation option, then the system should request confirmation.
-- Given that I confirm cancellation, then the system should update the appointment status.
-- Given that an appointment is not eligible for cancellation, then the system should prevent the operation and display an explanation.
+1. Given a patient has selected a valid available appointment slot, when the patient submits the appointment request, then the system shall validate the request.
+2. Given the selected slot remains available, when validation succeeds, then the system shall record the appointment.
+3. Given the appointment is successfully recorded, then the system shall display appointment confirmation information.
+4. Given the selected slot is no longer available, when the request is submitted, then the system shall reject the request and inform the patient.
+5. The system shall prevent duplicate booking of a single-capacity appointment slot.
 
-**Priority:** Medium
+#### US-09: View Appointment History
 
-**Related Requirements:** FR-13
-
-#### US-10: Staff Appointment Management
+| Field | Details |
+|---|---|
+| User Story ID | US-09 |
+| Epic | EP-03 – Appointment Management |
+| User Role | Patient |
+| Priority | Must Have |
+| Related Requirements | FR-13 |
 
 **User Story**
 
-As a receptionist, I want to view and manage patient appointments so that I can support appointment-related operations.
+As a patient, I want to view my appointment details and history so that I can monitor my previous and upcoming appointments.
 
 **Acceptance Criteria**
 
-- Given that I am an authorised receptionist, when I open the appointment management section, then the system should display relevant appointments.
-- I should be able to view appointment details.
-- I should be able to perform permitted appointment management actions.
-- Unauthorised users should not be allowed to access these functions.
+1. Given a patient is authenticated, when the patient opens the appointment section, then the system shall display the patient's appointment records.
+2. The system shall display relevant appointment details, including date, time, facility, department, and status where available.
+3. The patient shall only be able to view their own appointment records.
+4. Given no appointment records exist, then the system shall display an appropriate empty-state message.
 
-**Priority:** High
+#### US-10: Cancel an Appointment
 
-**Related Requirements:** FR-14
-
----
-
-### 3.3 Epic EP-03: Patient Check-In
-
-#### US-11: Patient Check-In
+| Field | Details |
+|---|---|
+| User Story ID | US-10 |
+| Epic | EP-03 – Appointment Management |
+| User Role | Patient |
+| Priority | Must Have |
+| Related Requirements | FR-14 |
 
 **User Story**
 
-As a receptionist, I want to check in patients who arrive for eligible appointments so that they can enter the queue management process.
+As a patient, I want to request cancellation of an eligible appointment so that I can manage appointments I no longer need.
 
 **Acceptance Criteria**
 
-- Given that a patient has an eligible appointment, when the receptionist confirms the patient's arrival, then the system should record the check-in.
-- Given that the appointment is invalid or ineligible, then the system should prevent the check-in.
-- Given that the check-in is successful, then the system should make the patient eligible for queue entry creation.
-- The system should prevent duplicate active check-ins for the same appointment.
+1. Given a patient has an eligible appointment, when the patient selects the cancellation option, then the system shall allow a cancellation request.
+2. Given the cancellation request is accepted, then the system shall update the appointment status.
+3. Given an appointment is not eligible for cancellation, then the system shall prevent cancellation and display an appropriate message.
+4. The system shall not allow a patient to cancel another patient's appointment.
 
-**Priority:** High
+### EP-04: Patient Check-In and Queue Management
 
-**Related Requirements:** FR-15, FR-16
+#### US-11: Staff Appointment Management
 
----
-
-### 3.4 Epic EP-04: Queue Management
-
-#### US-12: Queue Entry Creation
+| Field | Details |
+|---|---|
+| User Story ID | US-11 |
+| Epic | EP-04 – Patient Check-In and Queue Management |
+| User Role | Receptionist |
+| Priority | Must Have |
+| Related Requirements | FR-15 |
 
 **User Story**
 
-As a receptionist, I want the system to create a queue entry for an eligible checked-in patient so that the patient's service position can be managed.
+As a receptionist, I want to view and manage appointment records so that I can support patient arrivals and appointment operations.
 
 **Acceptance Criteria**
 
-- Given that a patient has completed the required check-in, when queue entry creation is processed, then the system should create a queue entry.
-- The queue entry should have a unique reference.
-- The new queue entry should have an appropriate initial status.
-- The system should not create duplicate active queue entries for the same appointment.
+1. Given a receptionist is authenticated and authorised, when the appointment management section is opened, then the system shall display relevant appointment records.
+2. The receptionist shall be able to view relevant appointment details.
+3. The receptionist shall be able to perform permitted appointment management actions.
+4. Given a user does not have the required permissions, then the system shall prevent access to restricted appointment management functions.
 
-**Priority:** High
+#### US-12: Verify Patient Check-In
 
-**Related Requirements:** FR-16, FR-17
-
-#### US-13: View Queue Position
+| Field | Details |
+|---|---|
+| User Story ID | US-12 |
+| Epic | EP-04 – Patient Check-In and Queue Management |
+| User Role | Receptionist / Patient |
+| Priority | Must Have |
+| Related Requirements | FR-16, FR-17 |
 
 **User Story**
 
-As a patient, I want to view my queue position so that I can understand my current place in the queue.
+As a receptionist, I want to verify an eligible patient's arrival and record check-in so that the patient can proceed to the queue workflow.
 
 **Acceptance Criteria**
 
-- Given that I have an active queue entry, when I open the queue tracking section, then the system should display my queue information.
-- The system should display the queue reference and current status.
-- The system should update the displayed position when relevant queue changes occur.
-- Given that I do not have an active queue entry, then the system should display an appropriate message.
+1. Given a patient has an eligible appointment, when the authorised check-in process is completed, then the system shall record the check-in.
+2. Given the appointment is invalid or ineligible, when check-in is attempted, then the system shall reject the request.
+3. Given a patient has already checked in for the same appointment, then the system shall prevent an unintended duplicate check-in.
+4. The system shall record the relevant appointment and check-in information.
 
-**Priority:** High
+#### US-13: Generate a Digital Queue Ticket
 
-**Related Requirements:** FR-18, FR-22
-
-#### US-14: View Active Queue
+| Field | Details |
+|---|---|
+| User Story ID | US-13 |
+| Epic | EP-04 – Patient Check-In and Queue Management |
+| User Role | Patient / System |
+| Priority | Must Have |
+| Related Requirements | FR-18 |
 
 **User Story**
 
-As a receptionist, I want to view active queue entries so that I can monitor and manage patient flow.
+As a patient, I want to receive a digital queue ticket after an eligible queue entry is created so that I can identify my place in the queue.
 
 **Acceptance Criteria**
 
-- Given that I am an authorised receptionist, when I open the queue management section, then the system should display active queue entries.
-- The system should display relevant queue information.
-- The system should allow authorised staff to identify the current status of each entry.
+1. Given an eligible queue entry is created, when the system processes the entry, then it shall generate a digital queue ticket.
+2. Each ticket shall have a unique identifier within the relevant queue context.
+3. The ticket shall be associated with the correct patient and queue.
+4. Given queue entry creation fails, then the system shall not display a false confirmation of successful ticket generation.
 
-**Priority:** High
+#### US-14: View Queue Position
 
-**Related Requirements:** FR-19
-
-#### US-15: Update Queue Status
+| Field | Details |
+|---|---|
+| User Story ID | US-14 |
+| Epic | EP-04 – Patient Check-In and Queue Management |
+| User Role | Patient |
+| Priority | Must Have |
+| Related Requirements | FR-19 |
 
 **User Story**
 
-As a receptionist, I want to update queue statuses so that the system reflects the progress of patient service.
+As a patient, I want to view my current queue position so that I can understand my place in the queue.
 
 **Acceptance Criteria**
 
-- Given that I am authorised to manage the queue, when I select a permitted status transition, then the system should update the queue entry.
-- The system should prevent invalid status transitions.
-- The updated status should be reflected in relevant system interfaces.
-- Completed and cancelled entries should no longer be treated as active waiting entries.
+1. Given a patient has an active queue ticket, when the patient opens the queue section, then the system shall display the relevant queue position.
+2. The displayed position shall reflect the latest available queue information.
+3. The patient shall only be able to view their own queue information.
+4. Given no active queue entry exists, then the system shall display an appropriate message.
 
-**Priority:** High
+#### US-15: View Active Queue
 
-**Related Requirements:** FR-20, FR-21, FR-23
-
-#### US-16: View Queue Information as Healthcare Staff
+| Field | Details |
+|---|---|
+| User Story ID | US-15 |
+| Epic | EP-04 – Patient Check-In and Queue Management |
+| User Role | Receptionist / Doctor / Healthcare Staff |
+| Priority | Must Have |
+| Related Requirements | FR-20 |
 
 **User Story**
 
-As a doctor or healthcare staff member, I want to view relevant queue information so that I can understand the patients waiting for service.
+As an authorised staff member, I want to view active queue entries so that I can monitor patients waiting for service.
 
 **Acceptance Criteria**
 
-- Given that I am an authorised healthcare staff member, when I access my queue view, then the system should display relevant queue entries.
-- The system should show appropriate queue statuses.
-- I should only be able to access information permitted by my assigned role.
+1. Given an authorised staff member opens the active queue section, then the system shall display relevant active queue entries.
+2. The system shall display relevant ticket identifiers and statuses.
+3. The displayed information shall correspond to the selected facility, department, or service where applicable.
+4. Users without the required permissions shall not be able to access restricted queue information.
 
-**Priority:** Medium
+#### US-16: Update Queue Status
 
-**Related Requirements:** FR-05, FR-19
-
----
-
-### 3.5 Epic EP-05: Waiting-Time Prediction
-
-#### US-17: Generate Waiting-Time Estimate
+| Field | Details |
+|---|---|
+| User Story ID | US-16 |
+| Epic | EP-04 – Patient Check-In and Queue Management |
+| User Role | Receptionist / Doctor / Healthcare Staff |
+| Priority | Must Have |
+| Related Requirements | FR-21, FR-22 |
 
 **User Story**
 
-As a patient, I want to receive an estimated waiting time so that I can plan my time while waiting for service.
+As an authorised staff member, I want to update a queue ticket's status so that queue progress is accurately recorded.
 
 **Acceptance Criteria**
 
-- Given that I have an eligible active queue entry, when valid queue information is available, then the prediction component should generate a waiting-time estimate.
-- The prediction should use relevant available information, such as patients ahead and estimated service duration.
-- The system should display the estimate in an understandable format.
-- The system should identify the result as an estimate rather than a guaranteed waiting time.
+1. Given an authorised staff member selects an eligible queue ticket, when a permitted status change is submitted, then the system shall update the ticket status.
+2. Given an invalid status transition is requested, then the system shall reject the change.
+3. Given a status update is successful, then the system shall display the updated status.
+4. The system shall prevent unauthorised users from changing queue statuses.
 
-**Priority:** High
+#### US-17: Call the Next Patient
 
-**Related Requirements:** FR-24, FR-25, FR-26, FR-27, FR-30
-
-#### US-18: Update Waiting-Time Estimate
+| Field | Details |
+|---|---|
+| User Story ID | US-17 |
+| Epic | EP-04 – Patient Check-In and Queue Management |
+| User Role | Receptionist / Doctor / Healthcare Staff |
+| Priority | Must Have |
+| Related Requirements | FR-23 |
 
 **User Story**
 
-As a patient, I want my estimated waiting time to be updated when relevant queue information changes so that I can view a more current estimate.
+As an authorised staff member, I want to call the next eligible patient so that queue service can progress in an organised way.
 
 **Acceptance Criteria**
 
-- Given that relevant queue information changes, when a new estimate can be generated, then the system should update the displayed estimate.
-- The system should use the latest available valid prediction inputs.
-- Given that a new prediction cannot be generated, then the system should handle the situation appropriately.
+1. Given an active queue contains an eligible next patient, when an authorised staff member selects the call-next action, then the system shall identify the next eligible queue entry according to the configured queue rules.
+2. The system shall update the selected ticket to the appropriate called status.
+3. Given no eligible queue entry exists, then the system shall display an appropriate message.
+4. The system shall not allow unauthorised users to call patients.
 
-**Priority:** Medium
+#### US-18: View Digital Queue Ticket Details
 
-**Related Requirements:** FR-28, FR-29
-
----
-
-### 3.6 Epic EP-06: Notifications
-
-#### US-19: Appointment Confirmation Notification
+| Field | Details |
+|---|---|
+| User Story ID | US-18 |
+| Epic | EP-04 – Patient Check-In and Queue Management |
+| User Role | Patient |
+| Priority | Must Have |
+| Related Requirements | FR-24 |
 
 **User Story**
 
-As a patient, I want to receive appointment confirmation information so that I know my booking has been recorded.
+As a patient, I want to view my digital queue ticket details so that I can understand the current status of my queue entry.
 
 **Acceptance Criteria**
 
-- Given that an appointment is successfully booked, when the booking is confirmed, then the system should generate confirmation information.
-- The confirmation should include relevant appointment details.
-- The system should not generate a successful booking confirmation for an unsuccessful booking.
+1. Given a patient has a valid queue ticket, when the patient opens the ticket, then the system shall display its relevant details.
+2. The displayed information shall include the ticket identifier and current status.
+3. The system shall display relevant facility, department, or service information where available.
+4. The patient shall not be able to access another patient's ticket details.
 
-**Priority:** High
+### EP-05: Waiting-Time Estimation
 
-**Related Requirements:** FR-31
+#### US-19: Prepare Waiting-Time Prediction Information
 
-#### US-20: Queue Status Notification
+| Field | Details |
+|---|---|
+| User Story ID | US-19 |
+| Epic | EP-05 – Waiting-Time Estimation |
+| User Role | System |
+| Priority | Should Have |
+| Related Requirements | FR-25 |
 
 **User Story**
 
-As a patient, I want to receive relevant queue updates so that I can stay informed about my queue progress.
+As the system, I want to collect available queue-related information so that a waiting-time estimate can be generated.
 
 **Acceptance Criteria**
 
-- Given that my queue status changes, when a supported notification event occurs, then the system should generate the relevant update.
-- The notification should contain appropriate queue-related information.
-- The system should respect the user's notification settings where applicable.
+1. Given a valid queue record exists, when an estimate is requested, then the system shall retrieve the available required queue information.
+2. The available information may include patients ahead, active counters, average service duration, and relevant time information.
+3. The system shall associate the prediction inputs with the correct queue context.
+4. The system shall not use medical urgency as a prediction or prioritisation input.
 
-**Priority:** Medium
+#### US-20: Validate Prediction Inputs
 
-**Related Requirements:** FR-32, FR-33
-
-#### US-21: Appointment Reminder
+| Field | Details |
+|---|---|
+| User Story ID | US-20 |
+| Epic | EP-05 – Waiting-Time Estimation |
+| User Role | System |
+| Priority | Should Have |
+| Related Requirements | FR-26 |
 
 **User Story**
 
-As a patient, I want to receive an appointment reminder so that I can remember my scheduled visit.
+As the system, I want to validate prediction inputs so that invalid or incomplete information is not processed as a reliable estimate.
 
 **Acceptance Criteria**
 
-- Given that appointment reminders are enabled, when the configured reminder condition is met, then the system should generate a reminder.
-- The reminder should include relevant appointment information.
-- The system should not generate reminders for cancelled appointments.
+1. Given prediction inputs are received, when validation is performed, then the system shall check the required input fields.
+2. Given required input information is missing or invalid, then the system shall reject or appropriately handle the prediction request.
+3. Given all required inputs are valid, then the system shall allow the estimation process to continue.
+4. Validation failures shall not be presented as successful predictions.
 
-**Priority:** Low
+#### US-21: Generate a Waiting-Time Estimate
 
-**Related Requirements:** FR-34
-
----
-
-### 3.7 Epic EP-07: Staff Dashboard
-
-#### US-22: Access Staff Dashboard
+| Field | Details |
+|---|---|
+| User Story ID | US-21 |
+| Epic | EP-05 – Waiting-Time Estimation |
+| User Role | System / Prediction Service |
+| Priority | Should Have |
+| Related Requirements | FR-27 |
 
 **User Story**
 
-As an authorised staff member, I want to access the staff dashboard so that I can manage my assigned operational activities.
+As the system, I want to calculate an approximate waiting-time estimate so that patients can receive an indication of their expected waiting period.
 
 **Acceptance Criteria**
 
-- Given that I have valid staff credentials, when I log in, then the system should provide access to the staff dashboard.
-- The dashboard should display functions permitted by my assigned role.
-- Unauthorised users should not be allowed to access staff management features.
+1. Given valid prediction inputs are available, when the prediction component processes the request, then it shall return an estimated waiting time.
+2. The returned estimate shall be associated with the correct queue context.
+3. The prediction component shall use the configured estimation method or trained model.
+4. The system shall not represent an estimate as a guaranteed service time.
 
-**Priority:** High
+#### US-22: View and Refresh Waiting-Time Estimates
 
-**Related Requirements:** FR-35
-
-#### US-23: View Dashboard Information
+| Field | Details |
+|---|---|
+| User Story ID | US-22 |
+| Epic | EP-05 – Waiting-Time Estimation |
+| User Role | Patient |
+| Priority | Should Have |
+| Related Requirements | FR-28, FR-29, FR-30 |
 
 **User Story**
 
-As a receptionist, I want to view appointment and queue summaries so that I can monitor current operational activities.
+As a patient, I want to view the available waiting-time estimate so that I can understand the approximate time remaining before service.
 
 **Acceptance Criteria**
 
-- Given that I am an authorised receptionist, when I open the dashboard, then the system should display relevant appointment and queue information.
-- The dashboard should reflect available system records.
-- The system should display an appropriate message when no relevant records exist.
+1. Given a valid estimate is available, when the patient opens the queue screen, then the system shall display the estimate.
+2. The system shall identify the estimate as approximate.
+3. Given relevant queue information changes, when an estimate refresh is requested or triggered, then the system shall attempt to retrieve an updated estimate.
+4. Given the prediction service is unavailable or returns an error, then the system shall display an appropriate fallback message.
+5. The system shall not display an invalid or failed prediction as a valid waiting-time estimate.
 
-**Priority:** High
+### EP-06: Notifications and Patient Feedback
 
-**Related Requirements:** FR-36, FR-37, FR-40
+#### US-23: Receive Appointment Notifications
 
----
-
-### 3.8 Epic EP-08: Administration and Analytics
-
-#### US-24: Manage Healthcare Services
+| Field | Details |
+|---|---|
+| User Story ID | US-23 |
+| Epic | EP-06 – Notifications and Patient Feedback |
+| User Role | Patient |
+| Priority | Should Have |
+| Related Requirements | FR-31, FR-33 |
 
 **User Story**
 
-As a hospital administrator, I want to manage available healthcare services so that the appointment system displays the correct service options.
+As a patient, I want to receive relevant appointment notifications so that I can stay informed about my appointment.
 
 **Acceptance Criteria**
 
-- Given that I am an authorised administrator, when I access service management, then the system should display existing services.
-- I should be able to add or update services according to my permissions.
-- The system should validate required service information.
-- Unauthorised users should not be able to modify service information.
+1. Given an appointment request is accepted, when confirmation is generated, then the system shall create or send the supported appointment confirmation notification.
+2. Given an eligible upcoming appointment exists, then the system may generate a reminder according to the configured reminder rules.
+3. The notification shall contain relevant appointment information without exposing unnecessary personal details.
+4. Given notification delivery fails, then the system shall handle the failure without incorrectly changing the appointment status.
 
-**Priority:** Medium
+#### US-24: Receive Queue Status Notifications
 
-**Related Requirements:** FR-42
-
-#### US-25: Manage User Accounts and Roles
+| Field | Details |
+|---|---|
+| User Story ID | US-24 |
+| Epic | EP-06 – Notifications and Patient Feedback |
+| User Role | Patient |
+| Priority | Should Have |
+| Related Requirements | FR-32 |
 
 **User Story**
 
-As a hospital administrator, I want to manage authorised user accounts and roles so that access to the system is controlled.
+As a patient, I want to receive relevant queue status notifications so that I can stay informed about changes to my queue ticket.
 
 **Acceptance Criteria**
 
-- Given that I am an authorised administrator, when I open user management, then the system should display permitted user information.
-- I should be able to perform authorised account and role management actions.
-- The system should prevent unauthorised changes to user permissions.
-- Changes should be reflected in the relevant access controls.
+1. Given a patient's queue status changes, when the change is successfully recorded, then the system shall create the relevant notification.
+2. The notification shall relate to the correct patient's queue ticket.
+3. The notification shall communicate the relevant status update.
+4. Given notification delivery is unavailable, then the queue status update shall remain correctly recorded.
 
-**Priority:** High
+#### US-25: Submit Patient Feedback
 
-**Related Requirements:** FR-41, FR-43
-
-#### US-26: View Analytics and Reports
+| Field | Details |
+|---|---|
+| User Story ID | US-25 |
+| Epic | EP-06 – Notifications and Patient Feedback |
+| User Role | Patient |
+| Priority | Should Have |
+| Related Requirements | FR-34 |
 
 **User Story**
 
-As a hospital administrator, I want to view queue and appointment analytics so that I can understand system activity.
+As a patient, I want to submit feedback so that I can share my experience with the service represented in QueueWise.
 
 **Acceptance Criteria**
 
-- Given that I am an authorised administrator, when I open the analytics section, then the system should display available summary information.
-- The system should provide relevant appointment and queue statistics.
-- Reports should be based on available system records.
-- The system should display an appropriate message when there is insufficient data for a report.
+1. Given a patient is authenticated and the feedback function is available, when the patient opens the feedback section, then the system shall display the feedback form.
+2. Given valid feedback information is submitted, then the system shall record the feedback.
+3. Given required feedback information is missing or invalid, then the system shall display appropriate validation messages.
+4. Given feedback is successfully submitted, then the system shall display a confirmation.
+5. Patients shall not be able to modify or access other patients' feedback records unless explicitly permitted by the system.
 
-**Priority:** Medium
+### EP-07: Staff Dashboard and Operations
 
-**Related Requirements:** FR-44, FR-45, FR-46
+#### US-26: Access Staff Dashboard
 
----
+| Field | Details |
+|---|---|
+| User Story ID | US-26 |
+| Epic | EP-07 – Staff Dashboard and Operations |
+| User Role | Receptionist / Doctor / Healthcare Staff |
+| Priority | Must Have |
+| Related Requirements | FR-35, FR-39 |
 
-## 4. User Story Summary
+**User Story**
 
-| User Story ID | User Story | Epic | Priority |
+As an authorised staff member, I want to access the staff dashboard so that I can perform the operational activities permitted by my role.
+
+**Acceptance Criteria**
+
+1. Given a staff member has valid credentials and the required role, when authentication succeeds, then the system shall allow access to the staff dashboard.
+2. The dashboard shall display functionality permitted for the staff member's role.
+3. Given a user is not authorised, then the system shall deny access to restricted dashboard functions.
+4. Given the staff member logs out, then protected dashboard access shall require authentication again.
+
+#### US-27: View Staff Dashboard Summaries
+
+| Field | Details |
+|---|---|
+| User Story ID | US-27 |
+| Epic | EP-07 – Staff Dashboard and Operations |
+| User Role | Receptionist / Doctor / Healthcare Staff |
+| Priority | Should Have |
+| Related Requirements | FR-36, FR-37, FR-38, FR-40 |
+
+**User Story**
+
+As an authorised staff member, I want to view appointment, queue, and service-counter summaries so that I can monitor relevant operational information.
+
+**Acceptance Criteria**
+
+1. Given an authorised staff member opens the dashboard, then the system shall display the available operational overview.
+2. The dashboard shall display relevant appointment summaries.
+3. The dashboard shall display relevant active queue summaries.
+4. The dashboard shall display service-counter and service-status information where available.
+5. The displayed information shall correspond to the staff member's permitted facility or department access.
+6. Given information is unavailable, then the dashboard shall display an appropriate empty or error state.
+
+### EP-08: Administration and Analytics
+
+#### US-28: Manage Healthcare Facilities, Departments, and Services
+
+| Field | Details |
+|---|---|
+| User Story ID | US-28 |
+| Epic | EP-08 – Administration and Analytics |
+| User Role | Hospital Administrator |
+| Priority | Must Have |
+| Related Requirements | FR-42 |
+
+**User Story**
+
+As an authorised administrator, I want to manage healthcare facilities, departments, and associated services so that the information available in QueueWise remains organised.
+
+**Acceptance Criteria**
+
+1. Given an authorised administrator accesses the management section, then the system shall display the relevant facility, department, and service records.
+2. The administrator shall be able to create permitted records.
+3. The administrator shall be able to view and update existing records.
+4. The system shall validate required information before saving changes.
+5. The system shall prevent unauthorised users from performing administrative management actions.
+6. The system shall maintain valid relationships between facilities, departments, and services.
+
+#### US-29: Manage User Roles and Permissions
+
+| Field | Details |
+|---|---|
+| User Story ID | US-29 |
+| Epic | EP-08 – Administration and Analytics |
+| User Role | System Administrator |
+| Priority | Must Have |
+| Related Requirements | FR-41 |
+
+**User Story**
+
+As an authorised system administrator, I want to manage user roles and permissions so that users can access only the functions allowed for their roles.
+
+**Acceptance Criteria**
+
+1. Given an authorised system administrator opens the role management section, then the system shall display the available roles and permitted management options.
+2. The administrator shall be able to assign or update permitted user roles.
+3. The system shall validate role assignment actions.
+4. Changes shall be applied to the relevant user account.
+5. Users without the required administrative permission shall not be able to modify roles or permissions.
+
+#### US-30: Manage Staff Accounts
+
+| Field | Details |
+|---|---|
+| User Story ID | US-30 |
+| Epic | EP-08 – Administration and Analytics |
+| User Role | System Administrator |
+| Priority | Must Have |
+| Related Requirements | FR-43 |
+
+**User Story**
+
+As an authorised system administrator, I want to manage staff accounts so that authorised personnel can access the appropriate system functions.
+
+**Acceptance Criteria**
+
+1. Given an authorised system administrator opens the staff account section, then the system shall display relevant staff account records.
+2. The administrator shall be able to create permitted staff accounts.
+3. The administrator shall be able to view and update permitted staff account information.
+4. The system shall validate required account information.
+5. The system shall prevent unauthorised users from managing staff accounts.
+6. Account changes shall not grant permissions beyond those assigned to the account.
+
+#### US-31: View Operational Analytics and Reports
+
+| Field | Details |
+|---|---|
+| User Story ID | US-31 |
+| Epic | EP-08 – Administration and Analytics |
+| User Role | Hospital Administrator / Authorised User |
+| Priority | Should Have |
+| Related Requirements | FR-44, FR-45, FR-46 |
+
+**User Story**
+
+As an authorised administrator, I want to view operational analytics and reports so that I can review available appointment and queue information.
+
+**Acceptance Criteria**
+
+1. Given an authorised user opens the analytics section, then the system shall display the available operational summaries.
+2. The system shall provide relevant queue-related analytics.
+3. The system shall provide relevant appointment-related summaries.
+4. The system shall allow authorised users to view available operational reports.
+5. The displayed information shall be based on the records available within the system.
+6. Given no relevant records exist, then the system shall display an appropriate empty-state message.
+7. Users without the required permissions shall not be able to access restricted analytics.
+
+## 5. User Story Summary
+
+The following table provides an overview of all user stories.
+
+| User Story ID | User Story Title | Epic ID | Priority |
 |---|---|---|---|
-| US-01 | Patient Registration | EP-01 | High |
-| US-02 | User Login | EP-01 | High |
-| US-03 | User Logout | EP-01 | High |
-| US-04 | Profile Management | EP-01 | Medium |
-| US-05 | View Healthcare Services | EP-02 | High |
-| US-06 | View Available Appointment Slots | EP-02 | High |
-| US-07 | Book an Appointment | EP-02 | High |
-| US-08 | View Appointments | EP-02 | High |
-| US-09 | Cancel an Appointment | EP-02 | Medium |
-| US-10 | Staff Appointment Management | EP-02 | High |
-| US-11 | Patient Check-In | EP-03 | High |
-| US-12 | Queue Entry Creation | EP-04 | High |
-| US-13 | View Queue Position | EP-04 | High |
-| US-14 | View Active Queue | EP-04 | High |
-| US-15 | Update Queue Status | EP-04 | High |
-| US-16 | View Queue Information as Healthcare Staff | EP-04 | Medium |
-| US-17 | Generate Waiting-Time Estimate | EP-05 | High |
-| US-18 | Update Waiting-Time Estimate | EP-05 | Medium |
-| US-19 | Appointment Confirmation Notification | EP-06 | High |
-| US-20 | Queue Status Notification | EP-06 | Medium |
-| US-21 | Appointment Reminder | EP-06 | Low |
-| US-22 | Access Staff Dashboard | EP-07 | High |
-| US-23 | View Dashboard Information | EP-07 | High |
-| US-24 | Manage Healthcare Services | EP-08 | Medium |
-| US-25 | Manage User Accounts and Roles | EP-08 | High |
-| US-26 | View Analytics and Reports | EP-08 | Medium |
+| US-01 | Patient Registration | EP-01 | Must Have |
+| US-02 | User Login | EP-01 | Must Have |
+| US-03 | User Logout | EP-01 | Must Have |
+| US-04 | Patient Profile Management | EP-01 | Should Have |
+| US-05 | Browse Healthcare Facilities | EP-02 | Must Have |
+| US-06 | Browse Departments and Services | EP-02 | Must Have |
+| US-07 | View Available Appointment Slots | EP-03 | Must Have |
+| US-08 | Request an Appointment | EP-03 | Must Have |
+| US-09 | View Appointment History | EP-03 | Must Have |
+| US-10 | Cancel an Appointment | EP-03 | Must Have |
+| US-11 | Staff Appointment Management | EP-04 | Must Have |
+| US-12 | Verify Patient Check-In | EP-04 | Must Have |
+| US-13 | Generate a Digital Queue Ticket | EP-04 | Must Have |
+| US-14 | View Queue Position | EP-04 | Must Have |
+| US-15 | View Active Queue | EP-04 | Must Have |
+| US-16 | Update Queue Status | EP-04 | Must Have |
+| US-17 | Call the Next Patient | EP-04 | Must Have |
+| US-18 | View Digital Queue Ticket Details | EP-04 | Must Have |
+| US-19 | Prepare Waiting-Time Prediction Information | EP-05 | Should Have |
+| US-20 | Validate Prediction Inputs | EP-05 | Should Have |
+| US-21 | Generate a Waiting-Time Estimate | EP-05 | Should Have |
+| US-22 | View and Refresh Waiting-Time Estimates | EP-05 | Should Have |
+| US-23 | Receive Appointment Notifications | EP-06 | Should Have |
+| US-24 | Receive Queue Status Notifications | EP-06 | Should Have |
+| US-25 | Submit Patient Feedback | EP-06 | Should Have |
+| US-26 | Access Staff Dashboard | EP-07 | Must Have |
+| US-27 | View Staff Dashboard Summaries | EP-07 | Should Have |
+| US-28 | Manage Healthcare Facilities, Departments, and Services | EP-08 | Must Have |
+| US-29 | Manage User Roles and Permissions | EP-08 | Must Have |
+| US-30 | Manage Staff Accounts | EP-08 | Must Have |
+| US-31 | View Operational Analytics and Reports | EP-08 | Should Have |
 
----
-
-## 5. Definition of Done
+## 6. Definition of Done
 
 A user story may be considered complete when:
 
 1. The required functionality has been implemented.
-2. The acceptance criteria have been checked.
-3. Relevant validation has been implemented.
-4. Appropriate error handling has been included.
-5. The feature has passed its planned tests.
-6. No unresolved critical defects remain for the feature.
-7. Relevant documentation has been updated.
-8. The completed feature has been committed to the project repository.
+2. The implementation satisfies the documented acceptance criteria.
+3. Relevant input validation has been implemented.
+4. Appropriate error handling is included.
+5. Access restrictions have been applied where required.
+6. The functionality has been tested.
+7. Identified defects affecting the story have been resolved or documented.
+8. Relevant project documentation has been updated.
+9. The completed changes have been committed to the GitHub repository.
 
-For this individual portfolio project, completion will be assessed through implementation and simulated testing rather than real hospital acceptance.
+A story must not be marked complete merely because its interface has been designed.
 
----
+## 7. Product Backlog Management Approach
 
-## 6. Backlog Management Approach
+The QueueWise product backlog will be maintained using an Agile-inspired approach.
 
-The user stories will be managed as an Agile-inspired product backlog.
+The following activities will be used:
 
-The backlog may be organised into development iterations according to priority and technical dependencies.
+- Organise stories under the defined epics.
+- Prioritise stories according to business importance.
+- Identify dependencies between stories.
+- Break complex stories into smaller development tasks where necessary.
+- Record implementation progress.
+- Track defects and incomplete acceptance criteria.
+- Review and refine stories when requirements change.
 
-Proposed backlog management activities include:
+Jira may be used to organise epics, user stories, tasks, priorities, and progress.
 
-- Reviewing and refining user stories.
-- Prioritising development tasks.
-- Identifying dependencies.
-- Defining tasks for each user story.
-- Tracking implementation progress.
-- Reviewing completed functionality.
-- Updating acceptance criteria when requirements change.
+## 8. Requirements Traceability
 
-Jira may be used to organise epics, user stories, tasks, priorities, and development progress.
+Each user story references one or more functional requirements from Document 05 – Software Requirements Specification.
 
----
+The Requirements Traceability Matrix in Document 08 will provide the consolidated mapping between:
 
-## 7. Assumptions and Limitations
+- Business requirements.
+- Functional requirements.
+- Non-functional requirements.
+- User stories.
+- Use cases.
+- Test cases.
 
-- User stories are based on hypothetical user needs and the proposed QueueWise system scope.
+This approach helps maintain consistency between business needs, system functionality, and testing activities.
+
+## 9. Assumptions and Limitations
+
+The user stories and acceptance criteria have been prepared using the proposed QueueWise scope and hypothetical healthcare workflows.
+
+The following limitations apply:
+
 - No actual patient or healthcare staff interviews have been conducted.
-- Acceptance criteria are proposed conditions for system verification.
-- All initial development and demonstration data will be synthetic.
-- Real-world stakeholder validation would be required before actual healthcare deployment.
-- User stories may be refined as the system design and implementation progress.
+- The stories represent proposed functionality for the prototype.
+- Synthetic data will be used during development and testing.
+- Actual hospital workflows may differ from the assumptions used.
+- Waiting-time estimates will be approximate.
+- The system will not provide medical diagnosis, treatment recommendations, or emergency triage.
+- Acceptance criteria will be reviewed if the approved project scope changes.
 
----
+## 10. Conclusion
 
-## 8. Conclusion
+This document defines 31 user stories organised under eight epics for the QueueWise system.
 
-This document defines the main epics, user stories, and acceptance criteria for the QueueWise system.
+The stories cover patient authentication, facility and service discovery, appointment management, check-in, queue operations, waiting-time estimation, notifications, feedback, staff dashboard functionality, administration, and analytics.
 
-It provides a structured approach for translating system requirements into manageable development items.
+The acceptance criteria provide testable conditions that will guide implementation and verification.
 
-The user stories will support Agile-inspired backlog management, implementation planning, and software testing.
+These user stories will be used in the Use Case Specifications, Requirements Traceability Matrix, and Test Plan and Test Cases.
 
 ---
 

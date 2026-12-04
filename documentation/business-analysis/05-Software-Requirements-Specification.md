@@ -27,405 +27,464 @@
 
 The purpose of this Software Requirements Specification (SRS) is to define the functional and non-functional requirements of the QueueWise system.
 
-This document describes the expected system behaviour, features, user roles, system constraints, and quality requirements.
+This document describes the expected system behaviour, features, interfaces, data requirements, business rules, and quality expectations.
 
-It provides a reference for system design, development, and testing.
+It provides a foundation for system design, development, user stories, use case specifications, requirements traceability, and software testing.
 
-### 1.2 System Overview
+### 1.2 Project Scope
 
-QueueWise is a proposed AI-powered smart queue and appointment management system designed for hospitals and clinics.
+QueueWise is a proposed AI-powered smart queue and appointment management system for hospitals and clinics.
 
-The system consists of three main components:
+The system consists of:
 
-- Patient mobile application.
-- Web-based staff and administration dashboard.
-- Backend services with an AI-based waiting-time prediction component.
+1. A cross-platform mobile application for patients.
+2. A web-based dashboard for healthcare staff.
+3. A web-based dashboard for administrators.
+4. Backend and database services.
+5. A Python-based waiting-time estimation component.
 
-The system aims to improve appointment management, queue visibility, and waiting-time estimation.
+The system will support patient registration, healthcare facility and department browsing, appointment management, check-in, queue ticket generation, queue monitoring, waiting-time estimation, notifications, feedback, administration, and basic operational analytics.
+
+The project will be implemented as an individual portfolio prototype using synthetic data and hypothetical healthcare workflows.
 
 ### 1.3 Intended Audience
 
 This document is intended for:
 
-- Business analysts.
+- The project owner and developer.
+- Academic instructors reviewing the project.
 - Software developers.
-- Software testers.
-- Project managers.
-- Academic evaluators.
-- Other individuals interested in understanding the system requirements.
+- Business analysts.
+- Testers.
+- Other individuals reviewing the proposed system requirements.
 
-### 1.4 Scope
+### 1.4 Definitions and Abbreviations
 
-The SRS covers the functional and non-functional requirements of the proposed QueueWise system.
+| Term | Definition |
+|---|---|
+| SRS | Software Requirements Specification |
+| FR | Functional Requirement |
+| NFR | Non-Functional Requirement |
+| UI | User Interface |
+| API | Application Programming Interface |
+| AI | Artificial Intelligence |
+| ML | Machine Learning |
+| Queue Ticket | A digital identifier representing a patient's position or entry in a queue. |
+| Waiting-Time Estimate | An approximate prediction of the time a patient may wait before service. |
+| Patient | A user who accesses patient-facing mobile application features. |
+| Staff | An authorised user who manages appointments or queue operations. |
+| Administrator | An authorised user who manages system information and user access. |
 
-It includes user authentication, appointment management, queue management, waiting-time prediction, notifications, dashboard management, and analytics.
+### 1.5 Requirement Priority Definitions
 
----
+The following priority levels are used:
+
+| Priority | Meaning |
+|---|---|
+| Must Have | Essential for the initial functional prototype. |
+| Should Have | Important functionality that should be implemented where feasible. |
+| Could Have | Useful functionality that may be included depending on available time and resources. |
 
 ## 2. Overall Description
 
 ### 2.1 Product Perspective
 
-QueueWise is planned as a connected software solution consisting of a mobile application and a web-based management system.
+QueueWise will operate as an integrated system with separate interfaces for patients, healthcare staff, and administrators.
 
-The mobile application will provide patient-facing features, while the web dashboard will support authorised staff and administrators.
+The patient mobile application will communicate with backend services to manage patient accounts, appointments, check-ins, queue information, notifications, and feedback.
 
-The backend will manage system data and communication between the application components.
+The staff and administrator dashboards will use the backend to manage operational and administrative information.
 
-The Python-based prediction component will estimate waiting times using available queue information and historical synthetic data during development.
+The waiting-time estimation component will process queue-related information and return approximate estimates through an API.
 
 ### 2.2 Product Components
 
-| Component | Description | Intended Users |
-|---|---|---|
-| Patient Mobile Application | Provides registration, appointment booking, queue tracking, and notifications. | Patients |
-| Staff Dashboard | Supports appointment, patient check-in, and queue management. | Receptionists and healthcare staff |
-| Administrator Dashboard | Supports system management, user administration, and analytics. | Hospital administrators |
-| Backend System | Handles application logic, authentication, and database communication. | System components |
-| AI Prediction Component | Estimates patient waiting times using a Python-based algorithm. | Patient application and staff dashboard |
+| Component | Description |
+|---|---|
+| Patient Mobile Application | Allows patients to access appointments, check in, view queue information, and submit feedback. |
+| Staff Web Dashboard | Allows authorised staff to manage appointments, patient arrivals, queues, and service counters. |
+| Administrator Dashboard | Allows authorised administrators to manage facilities, departments, services, staff accounts, and analytics. |
+| Backend Services | Handle authentication, business logic, data management, and communication between system components. |
+| Database | Stores application information, including users, facilities, appointments, queue records, and feedback. |
+| Prediction Component | Generates approximate waiting-time estimates using queue-related information. |
+| Notification Service | Supports relevant appointment and queue notifications. |
 
-### 2.3 User Classes and Characteristics
+### 2.3 User Classes and Roles
 
-| User Class | Description | Main Activities |
-|---|---|---|
-| Patient | A person using the system to manage appointments and monitor queues. | Register, log in, book appointments, check in, view queue status. |
-| Receptionist | A staff member responsible for managing patient appointments and queue activities. | Manage appointments, register arrivals, update queue information. |
-| Doctor / Healthcare Staff | A healthcare professional who needs relevant queue information. | View assigned queue information and update service progress. |
-| Hospital Administrator | A person responsible for overseeing system operations. | Manage users, services, and operational reports. |
-| System Administrator | A person responsible for technical system administration. | Manage system configuration and access permissions. |
+| User Role | Description |
+|---|---|
+| Patient | Uses the mobile application to request appointments, check in, and monitor queue information. |
+| Receptionist | Manages appointment information, patient arrivals, and queue entries. |
+| Doctor / Healthcare Staff | Views relevant queue information and updates service progress where authorised. |
+| Hospital Administrator | Manages facilities, departments, and operational information. |
+| System Administrator | Manages user accounts, roles, and access permissions. |
+
+Access to protected functions must depend on the user's assigned role and permissions.
 
 ### 2.4 Operating Environment
 
-The proposed system is expected to operate in the following environments:
+The proposed operating environment includes:
 
-| Component | Proposed Environment |
-|---|---|
-| Patient Application | Android and iOS mobile devices |
-| Staff Dashboard | Modern desktop and laptop web browsers |
-| Backend | Cloud-hosted backend services |
-| Database | PostgreSQL |
-| AI Component | Python execution environment |
-| Development Environment | Visual Studio Code |
-
-### 2.5 Design and Implementation Constraints
-
-- The mobile application is planned using React Native, Expo, and TypeScript.
-- The web dashboard is planned using React and TypeScript.
-- Supabase and PostgreSQL are proposed for backend services and database management.
-- Python will be used to develop the waiting-time prediction component.
-- FastAPI is proposed for exposing prediction functionality through an API.
-- The initial project will use synthetic data.
-- The project will be developed independently without access to a real hospital environment.
-- External services and tools should be selected with consideration for free-tier availability and usage limits.
-
-### 2.6 Assumptions and Dependencies
-
-- Users will have access to a compatible mobile device or computer.
-- Internet connectivity will be available for online system operations.
-- Users will provide the information required for their respective activities.
-- Staff members will have appropriate permissions to access management features.
-- Synthetic queue data will be available for initial prediction model development.
-- External services may have availability, configuration, and usage limitations.
-
----
+- Android mobile devices.
+- iOS mobile devices, subject to available development and testing facilities.
+- Modern desktop and laptop web browsers.
+- Internet connectivity.
+- Backend services and database hosting.
+- A Python runtime environment for the prediction component.
 
 ## 3. Functional Requirements
 
-Functional requirements describe the operations and features that the QueueWise system must provide.
+Functional requirements describe the specific operations and capabilities that the QueueWise system must provide.
 
-### 3.1 User Registration and Authentication
+### 3.1 User Authentication and Profile Management
 
-| Requirement ID | Requirement Description | Priority |
+| Requirement ID | Functional Requirement | Priority |
 |---|---|---|
-| FR-01 | The system shall allow patients to create an account using the required registration information. | High |
-| FR-02 | The system shall allow registered users to log in using valid credentials. | High |
-| FR-03 | The system shall validate user credentials before granting access. | High |
-| FR-04 | The system shall allow users to log out securely. | High |
-| FR-05 | The system shall support role-based access for authorised system users. | High |
-| FR-06 | The system shall allow users to manage permitted profile information. | Medium |
+| FR-01 | The system shall allow patients to create an account by providing the required registration information. | Must Have |
+| FR-02 | The system shall allow registered users to log in using valid authentication credentials. | Must Have |
+| FR-03 | The system shall validate authentication credentials and display an appropriate message when authentication fails. | Must Have |
+| FR-04 | The system shall allow authenticated users to log out and terminate their active application session. | Must Have |
+| FR-05 | The system shall restrict protected functions according to the authenticated user's assigned role and permissions. | Must Have |
+| FR-06 | The system shall allow patients to view and update permitted profile information. | Should Have |
 
-### 3.2 Appointment Management
+### 3.2 Healthcare Facilities, Departments, and Services
 
-| Requirement ID | Requirement Description | Priority |
+| Requirement ID | Functional Requirement | Priority |
 |---|---|---|
-| FR-07 | The system shall allow patients to view available healthcare services. | High |
-| FR-08 | The system shall allow patients to view available appointment dates and time slots. | High |
-| FR-09 | The system shall allow patients to book appointments. | High |
-| FR-10 | The system shall generate a unique reference for each confirmed appointment. | High |
-| FR-11 | The system shall display appointment details to the relevant patient. | High |
-| FR-12 | The system shall allow patients to view their upcoming appointments. | High |
-| FR-13 | The system shall allow patients to cancel appointments according to configured rules. | Medium |
-| FR-14 | The system shall allow authorised staff to view and manage appointments. | High |
+| FR-07 | The system shall display the healthcare facilities available in the prototype. | Must Have |
+| FR-08 | The system shall display departments and associated services for a selected healthcare facility. | Must Have |
 
-### 3.3 Patient Check-In and Queue Management
+### 3.3 Appointment Management
 
-| Requirement ID | Requirement Description | Priority |
+| Requirement ID | Functional Requirement | Priority |
 |---|---|---|
-| FR-15 | The system shall allow authorised staff to record patient arrivals and check-ins. | High |
-| FR-16 | The system shall create a queue entry for an eligible checked-in patient. | High |
-| FR-17 | The system shall assign a unique queue reference to each queue entry. | High |
-| FR-18 | The system shall maintain the queue position of active patients according to configured queue rules. | High |
-| FR-19 | The system shall allow authorised staff to view active queue entries. | High |
-| FR-20 | The system shall allow authorised staff to update queue statuses. | High |
-| FR-21 | The system shall support the queue statuses Waiting, Called, In Service, Completed, and Cancelled. | High |
-| FR-22 | The system shall update queue information when relevant queue activities occur. | High |
-| FR-23 | The system shall allow authorised staff to manage eligible queue entries. | Medium |
+| FR-09 | The system shall display available appointment slots for the selected facility, department, or service. | Must Have |
+| FR-10 | The system shall allow patients to submit appointment requests for available slots. | Must Have |
+| FR-11 | The system shall validate appointment requests against the selected slot's availability. | Must Have |
+| FR-12 | The system shall record accepted appointment requests and provide appointment confirmation information. | Must Have |
+| FR-13 | The system shall allow patients to view their appointment details and appointment history. | Must Have |
+| FR-14 | The system shall allow patients to request cancellation of eligible appointments according to system rules. | Must Have |
 
-### 3.4 AI-Based Waiting-Time Prediction
+### 3.4 Staff Appointment Management and Patient Check-In
 
-| Requirement ID | Requirement Description | Priority |
+| Requirement ID | Functional Requirement | Priority |
 |---|---|---|
-| FR-24 | The system shall collect the queue information required for waiting-time estimation. | High |
-| FR-25 | The prediction component shall use relevant input features such as the number of patients ahead, active service counters, and estimated service duration. | High |
-| FR-26 | The prediction component shall generate an estimated waiting time for an eligible queue entry. | High |
-| FR-27 | The system shall display the estimated waiting time to the patient. | High |
-| FR-28 | The system shall update waiting-time estimates when relevant queue information changes. | Medium |
-| FR-29 | The system shall identify when a prediction cannot be generated and provide an appropriate fallback message. | Medium |
-| FR-30 | The system shall treat waiting-time predictions as estimates rather than guaranteed waiting times. | High |
+| FR-15 | The system shall allow authorised staff to view and manage appointment records. | Must Have |
+| FR-16 | The system shall allow authorised staff to verify and record eligible patient check-ins. | Must Have |
+| FR-17 | The system shall validate check-in eligibility before creating a queue entry. | Must Have |
 
-### 3.5 Notifications
+### 3.5 Queue Ticket and Queue Management
 
-| Requirement ID | Requirement Description | Priority |
+| Requirement ID | Functional Requirement | Priority |
 |---|---|---|
-| FR-31 | The system shall provide appointment confirmation information after a successful booking. | High |
-| FR-32 | The system shall provide relevant queue status updates to patients. | Medium |
-| FR-33 | The system shall notify patients when their queue status changes to Called. | Medium |
-| FR-34 | The system shall provide appointment reminders if the notification feature is enabled. | Low |
+| FR-18 | The system shall create a queue entry and generate a unique digital queue ticket for an eligible patient. | Must Have |
+| FR-19 | The system shall allow patients to view their current queue position. | Must Have |
+| FR-20 | The system shall allow authorised staff to view active queue entries. | Must Have |
+| FR-21 | The system shall allow authorised staff to update queue ticket statuses. | Must Have |
+| FR-22 | The system shall validate queue status changes according to the defined queue workflow. | Must Have |
+| FR-23 | The system shall allow authorised staff to call the next eligible patient in the queue. | Must Have |
+| FR-24 | The system shall display relevant queue ticket details and current status to patients. | Must Have |
 
-### 3.6 Staff Dashboard
+### 3.6 Waiting-Time Estimation
 
-| Requirement ID | Requirement Description | Priority |
+| Requirement ID | Functional Requirement | Priority |
 |---|---|---|
-| FR-35 | The system shall provide authorised staff with access to the staff dashboard. | High |
-| FR-36 | The dashboard shall display relevant appointment information. | High |
-| FR-37 | The dashboard shall display active queue information. | High |
-| FR-38 | The dashboard shall allow authorised staff to manage patient check-ins. | High |
-| FR-39 | The dashboard shall allow authorised staff to update queue progress. | High |
-| FR-40 | The dashboard shall display waiting-time estimates for relevant queue entries. | Medium |
+| FR-25 | The system shall collect or retrieve available queue-related information required for waiting-time estimation. | Should Have |
+| FR-26 | The system shall validate the required prediction inputs before processing an estimate. | Should Have |
+| FR-27 | The prediction component shall calculate an approximate waiting-time estimate using the available input information. | Should Have |
+| FR-28 | The system shall display the available waiting-time estimate to the relevant patient. | Should Have |
+| FR-29 | The system shall handle unavailable or failed prediction requests and provide an appropriate fallback message. | Should Have |
+| FR-30 | The system shall allow waiting-time estimates to be refreshed when relevant queue information changes and shall identify estimates as approximate. | Should Have |
 
-### 3.7 Administrator Dashboard and Analytics
+### 3.7 Notifications and Patient Feedback
 
-| Requirement ID | Requirement Description | Priority |
+| Requirement ID | Functional Requirement | Priority |
 |---|---|---|
-| FR-41 | The system shall provide authorised administrators with access to administration features. | High |
-| FR-42 | The system shall allow administrators to manage available healthcare services. | Medium |
-| FR-43 | The system shall allow administrators to manage authorised user accounts and roles. | High |
-| FR-44 | The system shall display queue-related summary information. | Medium |
-| FR-45 | The system shall provide reports based on available appointment and queue records. | Medium |
-| FR-46 | The system shall provide analytical information such as appointment totals and queue activity summaries. | Medium |
+| FR-31 | The system shall provide an appointment confirmation notification after an appointment request is accepted. | Should Have |
+| FR-32 | The system shall provide relevant notifications when a patient's queue status changes. | Should Have |
+| FR-33 | The system shall support appointment reminder notifications for eligible appointments. | Could Have |
+| FR-34 | The system shall allow patients to submit feedback through the mobile application. | Should Have |
 
----
+### 3.8 Staff Dashboard
+
+| Requirement ID | Functional Requirement | Priority |
+|---|---|---|
+| FR-35 | The system shall allow authorised staff to access the staff dashboard after successful authentication. | Must Have |
+| FR-36 | The staff dashboard shall display an overview of relevant appointment and queue information. | Should Have |
+| FR-37 | The staff dashboard shall display relevant appointment summaries. | Should Have |
+| FR-38 | The staff dashboard shall display active queue summaries. | Should Have |
+| FR-39 | The system shall restrict staff dashboard information and actions according to assigned permissions. | Must Have |
+| FR-40 | The staff dashboard shall display relevant service-counter and service-status information. | Should Have |
+
+### 3.9 Administration and Analytics
+
+| Requirement ID | Functional Requirement | Priority |
+|---|---|---|
+| FR-41 | The system shall allow authorised administrators to manage user access roles and permissions. | Must Have |
+| FR-42 | The system shall allow authorised administrators to create, view, update, and manage healthcare facilities, departments, and associated services. | Must Have |
+| FR-43 | The system shall allow authorised administrators to manage staff user accounts. | Must Have |
+| FR-44 | The system shall provide authorised users with basic queue-related operational analytics. | Should Have |
+| FR-45 | The system shall provide authorised users with basic appointment-related summaries and analytics. | Should Have |
+| FR-46 | The system shall allow authorised users to view basic operational reports through the administrator dashboard. | Should Have |
 
 ## 4. Non-Functional Requirements
 
-Non-functional requirements describe the quality attributes and operational expectations of the system.
+Non-functional requirements describe the quality attributes and operational expectations of the QueueWise system.
 
-| Requirement ID | Category | Requirement Description |
-|---|---|---|
-| NFR-01 | Performance | The system should respond to common user actions within an acceptable time under normal operating conditions. |
-| NFR-02 | Performance | Queue information should be updated promptly when relevant changes occur. |
-| NFR-03 | Security | The system shall require authentication for protected user functions. |
-| NFR-04 | Security | Passwords shall not be stored as plain text. |
-| NFR-05 | Security | The system shall enforce role-based access permissions. |
-| NFR-06 | Privacy | The system shall restrict access to patient information to authorised users. |
-| NFR-07 | Reliability | The system should handle unexpected errors without exposing sensitive information. |
-| NFR-08 | Availability | Online features should be available when the required backend services are operational. |
-| NFR-09 | Usability | The user interface should be clear and easy to navigate. |
-| NFR-10 | Accessibility | The interface should use readable text, sufficient contrast, and clear interaction elements. |
-| NFR-11 | Compatibility | The mobile application should support its selected target Android and iOS versions. |
-| NFR-12 | Compatibility | The web dashboard should support modern web browsers. |
-| NFR-13 | Maintainability | The system should use a modular structure to support future changes. |
-| NFR-14 | Scalability | The architecture should allow future expansion of users, services, and queue records. |
-| NFR-15 | Data Integrity | The system should maintain consistent appointment and queue records. |
-| NFR-16 | Auditability | Important administrative and queue-management activities should be recorded where appropriate. |
+### 4.1 Usability
 
----
+| Requirement ID | Non-Functional Requirement |
+|---|---|
+| NFR-01 | The system shall provide a clear and consistent user interface across its mobile and web components. |
+| NFR-02 | The system shall provide understandable navigation and labels appropriate to each user role. |
+| NFR-03 | The system shall display meaningful validation messages and instructions when users provide invalid or incomplete information. |
+
+### 4.2 Performance
+
+| Requirement ID | Non-Functional Requirement |
+|---|---|
+| NFR-04 | The system should respond to normal user interactions within an acceptable time under the defined prototype test conditions. |
+| NFR-05 | The system should retrieve and display appointment and queue information efficiently under the expected prototype workload. |
+
+### 4.3 Reliability and Availability
+
+| Requirement ID | Non-Functional Requirement |
+|---|---|
+| NFR-06 | The system shall handle application errors without intentionally losing previously saved valid records. |
+| NFR-07 | The system shall provide appropriate error handling when backend, notification, or prediction services are unavailable. |
+
+### 4.4 Compatibility and Responsiveness
+
+| Requirement ID | Non-Functional Requirement |
+|---|---|
+| NFR-08 | The patient application shall be designed for supported Android and iOS environments. |
+| NFR-09 | The web dashboards shall support modern web browsers selected for prototype testing. |
+| NFR-10 | The mobile and web interfaces shall adapt to supported screen sizes and orientations where applicable. |
+
+### 4.5 Accessibility
+
+| Requirement ID | Non-Functional Requirement |
+|---|---|
+| NFR-11 | The system shall use readable text, clear visual hierarchy, and distinguishable interface elements. |
+| NFR-12 | Important information shall not rely on colour alone to communicate status or meaning. |
+
+### 4.6 Security and Privacy
+
+| Requirement ID | Non-Functional Requirement |
+|---|---|
+| NFR-13 | The system shall protect authenticated functions using appropriate authentication and authorisation controls. |
+| NFR-14 | The system shall restrict access to patient, appointment, and queue information according to user permissions. |
+
+### 4.7 Maintainability and Scalability
+
+| Requirement ID | Non-Functional Requirement |
+|---|---|
+| NFR-15 | The system shall use a modular structure that supports maintenance, testing, and future enhancement. |
+| NFR-16 | The system should be designed so that additional facilities, departments, users, and queue records can be supported without requiring a complete redesign. |
 
 ## 5. External Interface Requirements
 
-### 5.1 User Interface Requirements
+### 5.1 Patient Mobile Application Interface
 
-The system should provide the following interfaces:
+The patient mobile application shall provide interfaces for:
 
-- Patient mobile application interface.
-- Staff dashboard interface.
-- Administrator dashboard interface.
-- Login and registration interfaces.
-- Appointment booking interface.
-- Queue tracking interface.
-- Waiting-time prediction display.
-- Analytics and reporting interface.
+- Registration and login.
+- Profile management.
+- Facility and department browsing.
+- Service and appointment browsing.
+- Appointment requests and history.
+- Patient check-in.
+- Digital queue ticket viewing.
+- Queue position and status.
+- Waiting-time estimates.
+- Notifications.
+- Feedback submission.
 
-The user interface should follow the QueueWise visual identity and provide consistent navigation across the system.
+### 5.2 Staff Web Dashboard Interface
 
-### 5.2 Software Interface Requirements
+The staff dashboard shall provide interfaces for:
 
-| Interface | Purpose |
-|---|---|
-| Supabase Services | Authentication, backend services, and database connectivity. |
-| PostgreSQL Database | Storage and management of system records. |
-| FastAPI | Communication with the Python prediction component. |
-| Python Prediction Model | Waiting-time estimation. |
-| Notification Service | Delivery of supported appointment and queue notifications. |
+- Staff login.
+- Appointment management.
+- Patient arrival and check-in management.
+- Active queue monitoring.
+- Queue status updates.
+- Calling the next eligible patient.
+- Service-counter information.
+- Operational summaries.
 
-### 5.3 Communication Interface Requirements
+### 5.3 Administrator Dashboard Interface
 
-- The mobile application and web dashboard shall communicate with backend services through supported network interfaces.
-- API communication should use secure HTTPS connections in deployed environments.
-- The system should validate data received through API requests.
-- Appropriate error responses should be returned when requests cannot be processed.
+The administrator dashboard shall provide interfaces for:
 
----
+- Administrator authentication.
+- Facility management.
+- Department and service management.
+- Staff account management.
+- Role and permission management.
+- Operational analytics.
+- Basic reports.
+
+### 5.4 Backend Interface
+
+The backend shall provide the necessary services and APIs for:
+
+- Authentication and authorisation.
+- Patient and staff account information.
+- Facility and department information.
+- Appointment operations.
+- Check-in and queue operations.
+- Waiting-time prediction requests.
+- Notifications.
+- Feedback records.
+- Analytics information.
+
+### 5.5 Prediction API Interface
+
+The prediction API shall:
+
+1. Receive supported queue-related input information.
+2. Validate the received input.
+3. Process the input using the available estimation method or model.
+4. Return an approximate waiting-time estimate when successful.
+5. Return an appropriate error response when processing is unsuccessful.
 
 ## 6. Data Requirements
 
 ### 6.1 Main Data Entities
 
+The proposed system may include the following main data entities:
+
 | Entity | Description |
 |---|---|
-| User | Stores user account and authentication-related profile information. |
-| Patient | Stores patient-related profile information required by the application. |
-| Staff | Stores staff profile and role-related information. |
-| Service | Stores available healthcare service information. |
-| Appointment | Stores appointment details and booking status. |
-| Queue | Stores queue-related information. |
-| Queue Entry | Stores individual patient queue records and statuses. |
-| Prediction | Stores waiting-time estimates and relevant prediction information. |
-| Notification | Stores notification records and delivery-related information. |
+| User | Stores account and authentication-related information. |
+| Role | Defines the user's assigned access role. |
+| Patient Profile | Stores permitted patient profile information. |
+| Healthcare Facility | Stores facility information. |
+| Department | Stores departments associated with healthcare facilities. |
+| Healthcare Service | Stores services offered by departments. |
+| Appointment Slot | Stores appointment availability information. |
+| Appointment | Stores patient appointment requests and records. |
+| Check-In | Records eligible patient arrival and check-in information. |
+| Queue Ticket | Stores digital queue ticket information. |
+| Queue Record | Stores queue position, status, and related operational information. |
+| Service Counter | Stores service-counter information and status. |
+| Waiting-Time Estimate | Stores or returns generated waiting-time estimates. |
+| Notification | Stores relevant notification information. |
+| Feedback | Stores patient-submitted feedback. |
+| Analytics Record | Supports the preparation of operational summaries and reports where required. |
 
-The final database structure will be defined during the system design and database modelling phase.
+### 6.2 Data Handling Requirements
 
-### 6.2 Data Validation
+- The system shall store only information required for the documented functionality.
+- User access to records shall be controlled according to assigned permissions.
+- Patients shall only access their own appointment and queue information.
+- Synthetic patient information shall be used during development and testing.
+- Test data shall not be represented as genuine hospital or patient data.
+- Sensitive credentials shall not be stored in plain text.
+- Data retention and deletion behaviour shall be considered during implementation.
 
-The system should:
+## 7. System Business Rules
 
-- Validate required fields before saving records.
-- Reject invalid appointment dates and times.
-- Prevent duplicate references where uniqueness is required.
-- Validate user input before processing requests.
-- Maintain appropriate relationships between related records.
-- Prevent unauthorised modification of protected information.
+The following system rules supplement the business rules defined in the Business Requirements Document.
 
-### 6.3 Data Privacy
-
-The system should:
-
-- Collect only information necessary for its intended functions.
-- Restrict patient information to authorised users.
-- Protect sensitive information during storage and transmission.
-- Avoid exposing personal information in error messages or application logs.
-- Use synthetic data for portfolio development and demonstration.
-
----
-
-## 7. Business Rules
-
-The following rules define important system-level conditions.
-
-| Rule ID | Business Rule |
+| Rule ID | System Rule |
 |---|---|
-| SR-01 | Only authenticated users shall access protected system functions. |
-| SR-02 | Users shall only access functions permitted by their assigned roles. |
-| SR-03 | A patient must have an eligible appointment before completing the relevant appointment check-in process. |
-| SR-04 | A queue entry shall be created only after the required check-in conditions are satisfied. |
-| SR-05 | Each appointment and queue entry shall have a unique reference. |
-| SR-06 | Queue status changes shall follow the permitted status transition rules. |
-| SR-07 | Completed or cancelled queue entries shall not be treated as active waiting entries. |
-| SR-08 | Waiting-time estimates shall be based on available queue information and prediction inputs. |
-| SR-09 | The system shall identify unavailable or invalid prediction results appropriately. |
-| SR-10 | Administrative operations shall be restricted to authorised roles. |
+| SR-01 | A user must authenticate before accessing protected system functionality. |
+| SR-02 | The system must enforce role-based access permissions. |
+| SR-03 | Appointment requests must reference valid facility, department, service, and appointment availability information. |
+| SR-04 | The system must prevent duplicate booking of a single-capacity appointment slot. |
+| SR-05 | A queue entry must be created only for an eligible appointment or an authorised queue-entry workflow. |
+| SR-06 | Each queue ticket must have a unique identifier within its relevant queue context. |
+| SR-07 | Queue status updates must follow the defined status transition rules. |
+| SR-08 | Patients must only access their own appointment and queue information. |
+| SR-09 | Waiting-time estimates must be identified as approximate and must not be treated as guaranteed service times. |
+| SR-10 | The system must not provide diagnosis, treatment recommendations, or emergency medical prioritisation. |
 
----
+## 8. Requirements Prioritisation
 
-## 8. System Constraints and Limitations
+The MoSCoW prioritisation method is used to organise requirements according to their importance.
 
-The initial implementation has the following constraints:
+| Priority | Description | Examples |
+|---|---|---|
+| Must Have | Essential functionality required for the core prototype. | Authentication, appointments, check-in, queue management, and role-based access. |
+| Should Have | Important functionality that improves the prototype. | Waiting-time estimates, notifications, dashboards, and analytics. |
+| Could Have | Useful additional functionality that may be implemented if time permits. | Appointment reminders and additional interface enhancements. |
+| Won't Have in Initial Scope | Functionality excluded from the current prototype. | Medical diagnosis, emergency triage, payment gateways, and national health record integration. |
 
-1. The system is being developed as an individual portfolio project.
-2. No real hospital integration is included in the initial scope.
-3. Synthetic data will be used for development, demonstrations, and testing.
-4. Waiting-time prediction performance cannot be considered validated for real healthcare operations.
-5. Real-time features will depend on the capabilities and limitations of the selected backend services.
-6. Third-party services may impose free-tier usage limits.
-7. Actual deployment in a healthcare environment would require additional security, privacy, operational, and regulatory assessments.
+## 9. Requirements Acceptance Criteria
 
----
+The SRS requirements will be considered implemented only when the corresponding functionality has been developed and tested against suitable acceptance criteria.
 
-## 9. Requirements Prioritisation
+The general acceptance conditions include:
 
-The MoSCoW method is used to classify requirements according to their importance.
+- Users can complete the documented authentication workflows.
+- Patients can browse the available facilities, departments, and services.
+- Appointment requests are validated and recorded correctly.
+- Eligible patients can check in and receive queue ticket information.
+- Queue information is displayed to the correct users.
+- Authorised staff can perform permitted queue operations.
+- Waiting-time estimates are generated and displayed when the required inputs and services are available.
+- The system handles prediction failures appropriately.
+- Notifications are generated for supported events.
+- Patients can submit feedback.
+- Administrators can manage facilities, departments, services, and staff accounts.
+- Authorised users can access the relevant analytics and reports.
+- Non-functional requirements are evaluated using suitable testing methods.
 
-| Priority | Meaning |
-|---|---|
-| Must Have | Essential for the initial usable system. |
-| Should Have | Important but not essential for the first implementation. |
-| Could Have | Useful additional functionality. |
-| Won't Have Now | Outside the current development scope. |
+Detailed, requirement-specific acceptance criteria will be documented in the User Stories and Acceptance Criteria document.
 
-The priority values assigned to individual requirements in this document will guide implementation planning.
+## 10. System Constraints and Limitations
 
-Requirements may be reviewed and reprioritised as development progresses.
+The following constraints and limitations apply:
 
----
-
-## 10. Acceptance Criteria
-
-The following high-level acceptance conditions will be used to assess the completed system features.
-
-| Area | Acceptance Criteria |
-|---|---|
-| Authentication | Users can register, log in, and log out using valid information. |
-| Appointment Management | Patients can create and view appointment records. |
-| Check-In | Eligible appointments can be checked in through authorised staff functions. |
-| Queue Management | Queue entries can be created and their statuses updated correctly. |
-| Waiting-Time Prediction | The prediction component can generate an estimate using valid input data. |
-| Queue Tracking | Patients can view their current queue information. |
-| Notifications | Supported notifications can be generated for relevant events. |
-| Staff Dashboard | Authorised staff can access relevant appointment and queue functions. |
-| Administration | Authorised administrators can access management and reporting features. |
-| Security | Protected functions enforce authentication and role-based permissions. |
-
-These criteria will be expanded into detailed test cases during the testing phase.
-
----
+- The system is an individual portfolio prototype.
+- Synthetic data will be used for development and testing.
+- Real hospital operational data is not available.
+- Actual healthcare workflows have not been independently verified.
+- Prediction performance will depend on the available synthetic dataset.
+- The prediction component will not make medical decisions.
+- Backend and notification capabilities may depend on external service limitations.
+- Mobile platform testing may depend on available devices and development environments.
+- Real-world deployment requires appropriate institutional permission, security assessment, and operational validation.
 
 ## 11. Future Enhancements
 
-The following features may be considered beyond the initial implementation:
+Potential future enhancements include:
 
-- Multi-hospital and multi-clinic support.
-- Advanced machine learning models.
-- More detailed queue performance analytics.
-- Additional notification channels.
-- Advanced appointment scheduling options.
-- Integration with external healthcare systems.
-- More comprehensive accessibility features.
+- QR-code-based check-in.
+- Additional notification preferences.
+- More advanced queue analytics.
+- Improved prediction models using more representative authorised datasets.
+- Additional accessibility and language options.
+- Integration with external healthcare systems where permitted.
+- Additional operational reporting features.
 
-These features are not guaranteed to be included in the initial release.
-
----
+These enhancements are not mandatory requirements for the initial prototype unless formally added to the project scope.
 
 ## 12. Requirements Analysis Limitations
 
-This SRS is prepared as part of an individual portfolio project.
+This SRS has been prepared using the approved project proposal scope, hypothetical workflows, and the intended QueueWise prototype functionality.
 
-The requirements are based on the project's defined scope, hypothetical user needs, and assumed healthcare workflows.
+The following limitations apply:
 
-No requirements have been confirmed through direct consultation with actual hospitals, patients, or healthcare professionals.
+- Requirements have not been validated through actual hospital stakeholder interviews.
+- The requirements represent proposed system behaviour rather than an existing deployed system.
+- The availability of real operational data is not assumed.
+- Performance targets will need to be established and measured during implementation and testing.
+- Detailed technical design decisions may refine the implementation approach without changing the intended business functionality.
 
-The requirements may be refined during design, development, and simulated testing.
-
-A real-world implementation would require stakeholder consultation, operational validation, and appropriate healthcare-related compliance assessments.
-
----
+Requirements will be reviewed and updated when necessary as the project progresses.
 
 ## 13. Conclusion
 
-This Software Requirements Specification defines the proposed functional and non-functional requirements of QueueWise.
+This Software Requirements Specification defines the functional and non-functional requirements of QueueWise.
 
-It provides a structured foundation for designing and developing the patient mobile application, staff and administrator dashboard, backend services, and AI-based waiting-time prediction component.
+It establishes the expected behaviour of the patient mobile application, staff dashboard, administrator dashboard, backend services, and waiting-time estimation component.
 
-The document will guide the next stages of system design, implementation, and testing.
+The functional requirement IDs from FR-01 to FR-46 and non-functional requirement IDs from NFR-01 to NFR-16 will provide a consistent reference for the remaining project documentation.
+
+These requirements will guide user story preparation, use case specifications, traceability analysis, system development, and testing.
 
 ---
 
