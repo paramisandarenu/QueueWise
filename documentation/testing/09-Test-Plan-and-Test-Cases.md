@@ -207,7 +207,7 @@ Prediction results will be treated as experimental results based on synthetic da
 | Database | PostgreSQL |
 | Prediction Component | Python and scikit-learn |
 | Prediction API | FastAPI |
-| UI/UX Design | Figma |
+| UI/UX Design and Prototyping | Google Stitch |
 | Code Editor | Visual Studio Code |
 | Version Control | Git and GitHub |
 | Testing Devices | Available Android/iOS devices or emulators |

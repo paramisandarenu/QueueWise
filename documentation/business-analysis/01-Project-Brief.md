@@ -294,7 +294,7 @@ The following technologies are proposed for implementation.
 | Prediction Component | Python |
 | Prediction API | FastAPI |
 | Machine Learning | scikit-learn |
-| UI/UX Design | Figma |
+| UI/UX Design and Prototyping | Google Stitch |
 | Version Control | Git and GitHub |
 | Project Management | Jira |
 | Diagramming | Draw.io |

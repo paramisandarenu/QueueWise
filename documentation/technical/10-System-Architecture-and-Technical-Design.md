@@ -773,7 +773,7 @@ The following technologies are proposed for implementing QueueWise.
 | Prediction API | FastAPI | Exposes the Python estimation component to the main backend |
 | Data Preparation | Pandas | Supports later estimation and machine-learning experiments |
 | Machine Learning Enhancement | Scikit-learn | Later model development and evaluation |
-| UI/UX Design | Figma | Interface design |
+| UI/UX Design and Prototyping | Google Stitch | AI-assisted interface design and interactive prototyping |
 | Version Control | Git | Source code management |
 | Code Hosting | GitHub | Project repository |
 | Project Management | Jira | Task and backlog management |
