@@ -1,5 +1,7 @@
 
-# QueueWise – System Architecture and Technical Design
+# QueueWise – AI-Powered Smart Queue & Appointment Management System
+
+## System Architecture and Technical Design
 
 | Document Information | Details |
 |---|---|
@@ -21,332 +23,411 @@
 
 ### 1.1 Purpose
 
-This document describes the proposed system architecture and technical design of QueueWise.
+This document defines the proposed system architecture and technical design for QueueWise, an AI-powered smart queue and appointment management system designed for hospitals and clinics.
 
-It explains how the patient mobile application, staff dashboard, administrator dashboard, backend services, database, realtime communication, and waiting-time estimation component will work together.
+It describes the system's architecture, technology stack, application components, database structure, communication approach, security considerations, and proposed development structure.
 
-The document also defines the proposed technology stack, application architecture, database structure, API communication, security considerations, development approach, and deployment considerations.
+The document serves as a technical reference during the development and integration of the QueueWise mobile application, web dashboards, backend services, and waiting-time estimation component.
 
-It will serve as a technical reference during the development and implementation of QueueWise.
+### 1.2 System Overview
 
-### 1.2 Project Overview
+QueueWise is planned as a cross-platform healthcare queue and appointment management solution consisting of three primary user interfaces:
 
-QueueWise is an AI-powered smart queue and appointment management system designed for hospitals and clinics.
+- **Patient Mobile Application:** Allows patients to register, explore healthcare facilities, book appointments, check in, receive digital queue tickets, track queue progress, and manage their appointments.
+- **Staff Web Dashboard:** Allows healthcare staff to manage appointments, check in patients, monitor active queues, update queue statuses, and serve patients.
+- **Admin Web Dashboard:** Allows administrators to manage facilities, departments, services, staff accounts, roles, appointments, queue activities, and system analytics.
 
-The system will provide a cross-platform mobile application through which patients can browse healthcare facilities, manage appointments, check in, receive digital queue tickets, and monitor their queue progress.
+The system will use Supabase for authentication, database management, access control, and real-time data capabilities.
 
-It will also provide separate staff and administrator dashboard interfaces for managing appointments, patient check-ins, queue activities, healthcare facilities, services, staff accounts, and operational information.
+A separate Python-based service will initially provide rule-based waiting-time estimation. Machine learning may be introduced as a future enhancement.
 
-A Python-based waiting-time estimation component will calculate approximate waiting times using available queue information.
+### 1.3 Architecture Design Principles
 
-The system will initially use a baseline estimation algorithm. Advanced machine-learning functionality may be introduced as a later enhancement.
+The proposed architecture follows these principles:
 
-### 1.3 System Objectives
-
-The main technical objectives are:
-
-- Develop a cross-platform patient mobile application for Android and iOS.
-- Develop a web-based staff dashboard.
-- Develop a web-based administrator dashboard.
-- Implement secure user registration and authentication.
-- Support patient profile management.
-- Allow patients to browse facilities, departments, and services.
-- Support appointment booking and management.
-- Implement appointment cancellation.
-- Support appointment eligibility validation and patient check-in.
-- Generate digital queue tickets.
-- Display queue positions and ticket statuses.
-- Calculate approximate waiting-time estimates.
-- Support realtime queue information updates.
-- Provide relevant notifications.
-- Allow staff to manage appointments and queue activities.
-- Allow administrators to manage facilities, departments, services, and staff accounts.
-- Provide operational analytics and reports.
-- Maintain a modular, secure, and maintainable application architecture.
+- Modular application design.
+- Separation of frontend and backend responsibilities.
+- Reusable components and services.
+- Secure authentication and role-based authorization.
+- Database-level access control.
+- Reliable appointment and queue operations.
+- Real-time updates where supported.
+- Maintainable and scalable code structure.
+- Use of free or free-tier development tools where practical.
+- Clear separation between the initial implementation and future enhancements.
 
 ---
 
-## 2. System Architecture Overview
+## 2. Proposed Technology Stack
 
-### 2.1 Architecture Description
+The following technologies are proposed for implementation. Final versions and compatibility will be confirmed during the development setup.
 
-QueueWise will use a client-server architecture with shared backend services and a centralised PostgreSQL database.
+| Layer | Technology | Purpose |
+|---|---|---|
+| Patient Mobile Application | React Native | Cross-platform mobile application |
+| Mobile Development Framework | Expo | Mobile development and testing |
+| Programming Language | TypeScript | Mobile application development |
+| Staff Web Dashboard | React.js | Staff interface |
+| Admin Web Dashboard | React.js | Administrator interface |
+| Web Programming Language | TypeScript | Web application development |
+| UI Styling | CSS / Tailwind CSS | Responsive interface styling |
+| Backend Platform | Supabase | Backend services and database platform |
+| Authentication | Supabase Auth | User authentication |
+| Database | PostgreSQL | Relational data storage |
+| Database Security | Supabase Row Level Security | Data access restrictions |
+| Real-Time Communication | Supabase Realtime | Live queue and appointment updates |
+| Estimation Service | Python | Waiting-time calculation |
+| API Framework | FastAPI | Python estimation API |
+| Future Machine Learning | Scikit-learn | Optional advanced prediction |
+| API Testing | Postman | API testing |
+| Code Editor | Visual Studio Code | Development environment |
+| Version Control | Git | Source code version management |
+| Source Code Hosting | GitHub | Repository hosting |
+| UI/UX Design and Prototyping | Google Stitch | Interface design and prototyping |
+| Project Management | Jira | Task and backlog management |
+| Diagramming | Mermaid / Draw.io | Architecture and database diagrams |
 
-The system will contain three main client applications:
+**Technology selection note:** Supabase provides several backend capabilities, but application-specific business rules and privileged operations must still be implemented securely using appropriate database functions or trusted server-side logic.
 
-1. Patient Mobile Application.
-2. Staff Web Dashboard.
-3. Administrator Web Dashboard.
+---
 
-The applications will communicate with shared backend services.
+## 3. System Architecture
 
-Supabase will provide the main backend platform, including authentication, PostgreSQL database services, and realtime communication.
+### 3.1 High-Level Architecture
 
-A separate Python FastAPI service will provide waiting-time estimation functionality.
+QueueWise will follow a modular client-server architecture.
 
-The system will use appropriate authentication and authorisation mechanisms to restrict access to protected information and operations.
+The patient mobile application and the staff/admin web application will communicate with the Supabase platform using supported client SDKs and APIs.
 
-### 2.2 High-Level Architecture Diagram
+The main backend operations will handle authorization-sensitive business processes, such as appointment booking, check-in validation, queue operations, and retrieval of the information required for waiting-time estimation.
+
+The Python estimation service will operate separately from the main application backend.
+
+### 3.2 Architecture Diagram
 
 ```mermaid
 flowchart TB
-    subgraph CLIENTS["QueueWise Client Applications"]
-        PATIENT["Patient Mobile App<br/>React Native + Expo<br/>TypeScript"]
+    subgraph CLIENT["Client Applications"]
+        PATIENT["Patient Mobile Application<br/>React Native + Expo"]
         STAFF["Staff Web Dashboard<br/>React + TypeScript"]
         ADMIN["Admin Web Dashboard<br/>React + TypeScript"]
     end
 
-    subgraph BACKEND["Backend Services"]
+    subgraph BACKEND["Supabase Platform"]
         AUTH["Supabase Authentication"]
-        API["Supabase Database API<br/>and Backend Operations"]
+        DB[("PostgreSQL Database")]
+        RLS["Row Level Security"]
         RT["Supabase Realtime"]
-        STORAGE["Supabase Storage"]
-        FASTAPI["Python FastAPI<br/>Waiting-Time API"]
+        OPS["Trusted Backend Operations<br/>Database Functions / Server-side Logic"]
     end
 
-    subgraph DATA["Database Layer"]
-        DB[("Supabase PostgreSQL")]
-    end
-
-    subgraph AI["Waiting-Time Estimation"]
-        BASELINE["Python Baseline<br/>Estimation Algorithm"]
-        ML["Advanced ML Model<br/>Later Enhancement"]
+    subgraph ESTIMATION["Waiting-Time Estimation Service"]
+        API["Python FastAPI"]
+        BASELINE["Rule-Based Baseline Estimator"]
+        ML["Future ML Enhancement<br/>Scikit-learn"]
     end
 
     PATIENT --> AUTH
     STAFF --> AUTH
     ADMIN --> AUTH
 
-    PATIENT --> API
-    STAFF --> API
-    ADMIN --> API
+    PATIENT --> OPS
+    STAFF --> OPS
+    ADMIN --> OPS
 
-    API <--> DB
-    API <--> STORAGE
-    API <--> RT
+    PATIENT --> DB
+    STAFF --> DB
+    ADMIN --> DB
 
-    API --> FASTAPI
-    FASTAPI --> BASELINE
-    BASELINE -.-> ML
+    DB --> RLS
+    OPS --> DB
+    DB --> RT
 
     RT --> PATIENT
     RT --> STAFF
     RT --> ADMIN
+
+    OPS -->|"Validated queue inputs"| API
+    API --> BASELINE
+    BASELINE -.->|"Future enhancement"| ML
+    API -->|"Estimated waiting time"| OPS
 ```
 
-### 2.3 Main System Components
+**Architecture explanation:**
 
-| Component | Description |
-|---|---|
-| Patient Mobile Application | Provides registration, login, facility browsing, appointment booking, check-in, digital tickets, queue tracking, notifications, and profile management. |
-| Staff Web Dashboard | Provides appointment management, patient check-in, live queue management, ticket management, and staff-related functions. |
-| Administrator Web Dashboard | Provides facility, department, service, staff account, role, system settings, and analytics management. |
-| Supabase Authentication | Handles user authentication and session management. |
-| Supabase Backend Services | Supports database operations and communication between client applications and stored information. |
-| PostgreSQL Database | Stores user, facility, appointment, queue, notification, and related information. |
-| Supabase Realtime | Supports relevant live updates across connected applications. |
-| Supabase Storage | Provides storage for supported application files and uploaded assets when required. |
-| Python FastAPI Service | Exposes the waiting-time estimation component through an API. |
-| Baseline Estimation Algorithm | Calculates approximate waiting times using available queue-related information. |
-| Advanced ML Model | Provides an optional future enhancement for machine-learning-based waiting-time estimation. |
+1. Patients use the mobile application to access appointment and queue services.
+2. Staff use the staff dashboard to manage appointments and queue activities.
+3. Administrators use the admin dashboard to manage system information and monitor operations.
+4. Supabase Auth handles user authentication.
+5. PostgreSQL stores application data.
+6. Row Level Security restricts access according to authenticated users and their authorized roles.
+7. Supabase Realtime supports updates to subscribed application interfaces.
+8. Trusted backend operations validate sensitive business processes.
+9. The backend sends the minimum validated queue information required to the FastAPI estimation service.
+10. FastAPI calculates an approximate waiting-time estimate and returns the result to the main backend.
+11. The main backend returns the authorized result to the relevant application.
+
+The estimation service will not receive unrestricted access to the application database.
+
+### 3.3 Application Structure
+
+The system will contain three user-facing application areas.
+
+| Application | Primary Users | Main Responsibilities |
+|---|---|---|
+| Patient Mobile Application | Patients | Registration, appointments, check-in, queue tracking, notifications, profile management |
+| Staff Web Dashboard | Healthcare Staff | Appointment handling, patient check-in, queue management, patient service |
+| Admin Web Dashboard | Administrators | Facility management, department management, staff management, monitoring, analytics |
+
+The Staff Web Dashboard and Admin Web Dashboard may be implemented as separate role-based sections within one React and TypeScript web application.
+
+This approach allows shared components, authentication logic, and styling while keeping staff and administrator permissions separate.
 
 ---
 
-## 3. Client Application Architecture
+## 4. Application Architecture
 
-### 3.1 Patient Mobile Application
+### 4.1 Patient Mobile Application
 
-The patient application will be developed using React Native, Expo, and TypeScript.
+The patient application will follow a modular component-based structure.
 
-It will support Android and iOS platforms.
+Proposed modules include:
 
-The application will provide the following functionalities:
+| Module | Responsibilities |
+|---|---|
+| Authentication | Registration, login, password recovery, logout |
+| Home | Main dashboard and quick navigation |
+| Facility Browsing | View healthcare facilities and details |
+| Department and Service Browsing | Explore available departments and services |
+| Appointment Management | View availability, book, view, and cancel appointments |
+| Check-in | Validate appointment eligibility and check in |
+| Digital Queue Ticket | Display the patient's queue ticket |
+| Queue Tracking | Show queue status, position, and estimated waiting time |
+| Notifications | Display appointment and queue notifications |
+| Patient Profile | View and update profile information |
+| Feedback | Submit feedback about the service |
+| Settings | Manage application preferences |
 
-- Splash screen.
-- Patient registration.
-- Patient login and logout.
-- Password recovery.
-- Patient home screen.
-- Patient profile management.
-- Healthcare facility browsing.
-- Facility details viewing.
-- Department and service browsing.
-- Appointment slot viewing.
-- Appointment booking.
-- Appointment confirmation.
-- Appointment history.
-- Appointment details.
-- Appointment cancellation.
-- Patient check-in.
-- Digital queue ticket viewing.
-- Live queue tracking.
-- Approximate waiting-time viewing.
-- Notifications.
-- Feedback submission.
-- Application settings.
+### 4.2 Web Dashboard Architecture
 
-The mobile application will communicate with backend services through supported Supabase client interfaces and the custom waiting-time API where required.
+The web application will contain separate role-based sections.
 
-### 3.2 Staff Web Dashboard
+**Staff Dashboard modules**
 
-The staff dashboard will be developed using React and TypeScript.
-
-It will provide authorised healthcare staff members with access to operational queue and appointment management functions.
-
-The main functionalities will include:
-
-- Staff login and logout.
-- Staff dashboard overview.
+- Staff authentication.
+- Dashboard overview.
 - Live queue management.
 - Appointment management.
-- Patient information viewing according to permissions.
-- Patient check-in management.
+- Patient details.
+- Patient check-in.
 - Queue ticket management.
-- Serving the next eligible patient.
-- Department and service information viewing.
+- Serve next patient.
+- Department and service information.
 - Notifications.
-- Staff profile management.
-- Staff settings.
+- Staff profile and settings.
 
-Staff members will only be able to perform operations permitted by their assigned roles and facility permissions.
+**Admin Dashboard modules**
 
-### 3.3 Administrator Web Dashboard
-
-The administrator dashboard will be developed using React and TypeScript.
-
-It will provide authorised administrators with access to administrative and management functions.
-
-The main functionalities will include:
-
-- Administrator login and logout.
-- Administrative dashboard overview.
+- Administrator authentication.
+- Dashboard overview.
 - Hospital and clinic management.
-- Facility details management.
+- Facility details.
 - Department management.
 - Service management.
 - Staff account management.
-- User role and permission management.
+- User roles and permissions.
 - Appointment and queue monitoring.
 - Analytics and reports.
 - System settings.
-- Administrator profile management.
+- Administrator profile.
 
-Administrative functions will be protected through authentication and role-based authorisation.
+Access to each dashboard area will be controlled by authenticated user roles and assigned permissions.
 
-### 3.4 Client-Side Architecture
+### 4.3 Component-Based Design
 
-The client applications will follow a modular structure.
+The applications will use reusable components to improve consistency and maintainability.
 
-The main client-side layers will include:
+Examples include:
 
-| Layer | Responsibility |
-|---|---|
-| Presentation Layer | Displays screens, forms, navigation, and reusable user interface components. |
-| Application Layer | Manages screen behaviour, workflows, and application logic. |
-| Service Layer | Handles communication with backend services and APIs. |
-| Data Layer | Manages application data and responses received from backend services. |
-| Validation Layer | Performs appropriate client-side input and form validation. |
+- Navigation components.
+- Header components.
+- Sidebar components.
+- Dashboard cards.
+- Data tables.
+- Search and filter controls.
+- Forms and input fields.
+- Confirmation dialogs.
+- Status indicators.
+- Notification components.
+- Loading indicators.
+- Error messages.
 
-Client-side validation will improve the user experience. Important business rules and security validations will also be enforced by trusted backend services.
-
----
-
-## 4. Backend Architecture
-
-### 4.1 Backend Overview
-
-QueueWise will use Supabase as the main backend platform.
-
-Supabase will provide:
-
-- Authentication services.
-- PostgreSQL database.
-- Database API access.
-- Realtime communication.
-- Storage services where required.
-- Row Level Security for database access control.
-
-A separate Python FastAPI service will support the waiting-time estimation functionality.
-
-The main backend will retrieve and validate relevant queue information before sending the necessary inputs to the estimation service.
-
-The FastAPI service will process the received information and return an approximate waiting-time estimate or an appropriate error response.
-
-### 4.2 Backend Responsibilities
-
-The backend services will be responsible for:
-
-- Processing application requests.
-- Managing authentication and user sessions.
-- Enforcing access permissions.
-- Managing patient profile information.
-- Retrieving healthcare facilities and departments.
-- Managing services and appointment availability.
-- Validating appointment requests.
-- Processing appointment cancellations.
-- Managing patient check-ins.
-- Creating queue entries and digital tickets.
-- Managing queue ticket statuses.
-- Supporting waiting-time estimation requests.
-- Providing operational information.
-- Supporting notification operations.
-- Managing administrative operations.
-- Enforcing important business rules.
-- Handling errors and unsuccessful operations.
-
-### 4.3 Backend Technology
-
-| Technology | Purpose |
-|---|---|
-| Supabase | Main backend platform. |
-| PostgreSQL | Relational database management. |
-| Supabase Authentication | User authentication and session management. |
-| Supabase Realtime | Live information updates. |
-| Supabase Row Level Security | Database-level access restrictions. |
-| Python | Waiting-time estimation component. |
-| FastAPI | API interface for the Python estimation component. |
-| Pandas | Optional data preparation for later estimation experiments. |
-| Scikit-learn | Later machine-learning model development and evaluation. |
-
-The initial implementation will include the Python baseline estimation algorithm and its FastAPI integration.
-
-Advanced machine-learning functionality will be considered after the baseline component is implemented and tested.
+Shared interface components will follow the QueueWise design system.
 
 ---
 
-## 5. Database Architecture
+## 5. Backend Architecture
 
-### 5.1 Database Overview
+### 5.1 Supabase Platform
 
-QueueWise will use PostgreSQL as its relational database management system.
+Supabase will provide the primary backend infrastructure.
 
-Supabase will provide the hosted PostgreSQL database and related database services.
+The proposed services include:
 
-The database will store information required by the patient mobile application, staff dashboard, administrator dashboard, and backend services.
+**Supabase Authentication**
 
-The database structure will maintain appropriate relationships between users, facilities, departments, services, appointments, queue tickets, and other system records.
+- Patient registration and login.
+- Staff authentication.
+- Administrator authentication.
+- Session management.
+- Password recovery.
 
-### 5.2 Proposed Database Entities
+**PostgreSQL Database**
+
+- Stores user profiles.
+- Stores facility information.
+- Stores departments and services.
+- Stores appointment information.
+- Stores queue tickets.
+- Stores notifications and feedback.
+- Stores staff assignments and counter information.
+
+**Row Level Security**
+
+RLS policies will restrict database access based on the authenticated user's identity, role, and authorized facility assignments.
+
+**Supabase Realtime**
+
+Realtime subscriptions will support updates to relevant application screens when queue or appointment records change.
+
+### 5.2 Trusted Backend Operations
+
+Certain operations require additional validation and must not rely exclusively on frontend logic.
+
+Examples include:
+
+- Confirming appointment availability.
+- Preventing duplicate bookings.
+- Validating appointment check-in.
+- Creating queue tickets.
+- Updating queue status.
+- Calling the next eligible patient.
+- Checking staff facility assignments.
+- Managing administrator-only operations.
+- Retrieving authorized queue information for waiting-time estimation.
+
+These operations will be implemented using appropriate trusted server-side logic, such as secure database functions or server-side API operations.
+
+The client applications must not be allowed to bypass these validations.
+
+---
+
+## 6. Waiting-Time Estimation Architecture
+
+### 6.1 Overview
+
+QueueWise will include a Python-based waiting-time estimation component.
+
+The initial implementation will use a transparent rule-based calculation. Advanced machine learning will be considered as a later enhancement.
+
+The purpose is to provide patients with an approximate indication of their expected waiting time.
+
+### 6.2 Initial Estimation Method
+
+The initial estimation approach will use:
+
+- Number of eligible patients ahead in the queue.
+- Average service duration.
+
+The basic calculation will be:
+
+**Estimated Waiting Time = Eligible Patients Ahead × Average Service Duration**
+
+Example:
+
+If there are four eligible patients ahead and the average service duration is ten minutes:
+
+Estimated Waiting Time = 4 × 10 = 40 minutes.
+
+This is a simplified baseline calculation. Actual waiting times may vary because of service delays, staff availability, queue changes, and other operational factors.
+
+### 6.3 Estimation Service Architecture
+
+The proposed architecture is:
+
+1. The application requests queue information through the main backend.
+2. The main backend verifies the user's authorization.
+3. The backend retrieves the necessary queue information.
+4. The backend sends the minimum validated inputs to the FastAPI service.
+5. FastAPI calculates the estimated waiting time.
+6. The service returns the estimate.
+7. The main backend returns the authorized result to the application.
+
+### 6.4 Proposed FastAPI Operations
+
+The following API operations are proposed:
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/v1/estimates` | Calculate an approximate waiting-time estimate |
+| GET | `/health` | Check estimation service availability |
+
+These are proposed endpoints and will be finalized during implementation.
+
+The estimation API should validate incoming data and return an appropriate response when required information is missing or invalid.
+
+### 6.5 Future Machine Learning Enhancement
+
+Machine learning may be introduced after the baseline estimator is implemented and tested.
+
+Potential technologies:
+
+- Python.
+- Scikit-learn.
+- Pandas.
+- NumPy.
+
+Potential input features may include:
+
+- Number of patients waiting.
+- Average service duration.
+- Queue activity.
+- Service type.
+- Time-related operational patterns.
+
+Synthetic demonstration data may be used to explore and evaluate the model.
+
+Any machine learning results will be presented as experimental estimates. They must not be described as clinically validated or guaranteed to predict actual hospital waiting times.
+
+---
+
+## 7. Database Architecture
+
+### 7.1 Database Management System
+
+QueueWise will use PostgreSQL through Supabase.
+
+The database will follow a relational structure with primary keys, foreign keys, appropriate constraints, and access policies.
+
+### 7.2 Proposed Database Entities
 
 | Entity | Purpose |
 |---|---|
-| User Profiles | Stores application user information and account details. |
-| Facilities | Stores hospital and clinic information. |
-| Departments | Stores departments associated with healthcare facilities. |
-| Services | Stores services offered by departments. |
-| Staff Assignments | Stores staff roles and facility assignments. |
-| Appointments | Stores patient appointment records and selected appointment information. |
-| Queue Tickets | Stores digital ticket information and queue status. |
-| Notifications | Stores notification records for users. |
-| Feedback | Stores patient feedback related to appointments. |
+| USER_PROFILES | Stores common user profile information and roles |
+| FACILITIES | Stores hospital and clinic information |
+| DEPARTMENTS | Stores departments belonging to facilities |
+| SERVICES | Stores services offered by departments |
+| STAFF_ASSIGNMENTS | Stores staff roles and facility assignments |
+| APPOINTMENT_SLOTS | Stores appointment availability and capacity |
+| APPOINTMENTS | Stores patient appointment records |
+| QUEUE_TICKETS | Stores digital queue ticket information |
+| SERVICE_COUNTERS | Stores service counter information |
+| NOTIFICATIONS | Stores in-app notifications |
+| FEEDBACK | Stores patient feedback |
 
-Additional implementation tables, such as appointment availability schedules, service counters, and detailed audit records, may be introduced when required by the final implementation.
+### 7.3 Proposed Entity Relationship Diagram
 
-### 5.3 Proposed Entity Relationship Diagram
-
-The following diagram represents the proposed logical database structure.
-
-The physical database schema, constraints, indexes, and detailed relationships will be finalised during implementation.
+The following diagram represents the proposed logical database structure. The final physical database schema, column types, constraints, and policies will be confirmed during implementation.
 
 ```mermaid
 erDiagram
@@ -357,832 +438,503 @@ erDiagram
         string phone
         string user_role
         string account_status
-        datetime created_at
+        timestamp created_at
     }
 
     FACILITIES {
         uuid facility_id PK
         string facility_name
-        string facility_type
         string address
         string contact_number
-        string status
     }
 
     DEPARTMENTS {
         uuid department_id PK
         uuid facility_id FK
         string department_name
-        string description
-        string status
     }
 
     SERVICES {
         uuid service_id PK
         uuid department_id FK
         string service_name
-        int average_service_duration
-        string status
     }
 
     STAFF_ASSIGNMENTS {
         uuid assignment_id PK
         uuid user_id FK
         uuid facility_id FK
+        uuid department_id FK
         string staff_role
-        string status
+        string assignment_status
+    }
+
+    APPOINTMENT_SLOTS {
+        uuid slot_id PK
+        uuid facility_id FK
+        uuid department_id FK
+        uuid service_id FK
+        date appointment_date
+        time start_time
+        time end_time
+        int capacity
+        string slot_status
     }
 
     APPOINTMENTS {
         uuid appointment_id PK
         uuid patient_id FK
-        uuid facility_id FK
-        uuid service_id FK
-        date appointment_date
-        time appointment_time
+        uuid slot_id FK
         string appointment_status
-        datetime created_at
+        timestamp created_at
     }
 
     QUEUE_TICKETS {
         uuid ticket_id PK
         uuid appointment_id FK
-        uuid patient_id FK
-        uuid facility_id FK
+        string queue_number
+        string ticket_status
+        timestamp check_in_time
+        timestamp called_at
+        timestamp completed_at
         uuid served_by FK
-        int queue_number
-        string queue_status
-        int estimated_wait_minutes
-        datetime check_in_time
-        datetime served_at
+    }
+
+    SERVICE_COUNTERS {
+        uuid counter_id PK
+        uuid facility_id FK
+        uuid department_id FK
+        string counter_name
+        string counter_status
     }
 
     NOTIFICATIONS {
         uuid notification_id PK
         uuid user_id FK
-        string title
-        string message
         string notification_type
+        string message
         boolean is_read
-        datetime created_at
+        timestamp created_at
     }
 
     FEEDBACK {
         uuid feedback_id PK
-        uuid patient_id FK
+        uuid user_id FK
         uuid appointment_id FK
+        string feedback_message
         int rating
-        string comments
-        datetime created_at
+        timestamp submitted_at
     }
 
-    USER_PROFILES ||--o{ APPOINTMENTS : books
-    USER_PROFILES ||--o{ STAFF_ASSIGNMENTS : assigned
+    USER_PROFILES ||--o{ STAFF_ASSIGNMENTS : has
     FACILITIES ||--o{ DEPARTMENTS : contains
+    FACILITIES ||--o{ STAFF_ASSIGNMENTS : assigns
+    DEPARTMENTS o|--o{ STAFF_ASSIGNMENTS : includes
     DEPARTMENTS ||--o{ SERVICES : offers
-    FACILITIES ||--o{ APPOINTMENTS : receives
-    SERVICES ||--o{ APPOINTMENTS : selected_for
+    FACILITIES ||--o{ APPOINTMENT_SLOTS : provides
+    DEPARTMENTS ||--o{ APPOINTMENT_SLOTS : schedules
+    SERVICES ||--o{ APPOINTMENT_SLOTS : supports
+    USER_PROFILES ||--o{ APPOINTMENTS : books
+    APPOINTMENT_SLOTS ||--o{ APPOINTMENTS : receives
     APPOINTMENTS ||--o| QUEUE_TICKETS : generates
-    USER_PROFILES ||--o{ QUEUE_TICKETS : owns
-    FACILITIES ||--o{ QUEUE_TICKETS : manages
-    STAFF_ASSIGNMENTS ||--o{ QUEUE_TICKETS : serves
+    STAFF_ASSIGNMENTS o|--o{ QUEUE_TICKETS : serves
+    FACILITIES ||--o{ SERVICE_COUNTERS : operates
+    DEPARTMENTS o|--o{ SERVICE_COUNTERS : contains
     USER_PROFILES ||--o{ NOTIFICATIONS : receives
     USER_PROFILES ||--o{ FEEDBACK : submits
-    APPOINTMENTS ||--o| FEEDBACK : receives
+    APPOINTMENTS o|--o{ FEEDBACK : receives
 ```
 
-### 5.4 Database Design Considerations
+### 7.4 Database Design Considerations
 
-The database design will follow these principles:
+The following rules will be considered during implementation:
 
-- Use unique identifiers for database records.
-- Establish appropriate primary key and foreign key relationships.
-- Maintain data consistency through database constraints.
-- Use suitable data types for stored information.
-- Avoid unnecessary duplication of data.
-- Restrict access to sensitive information.
-- Use timestamps where record creation and updates need to be tracked.
-- Apply suitable indexes to frequently queried fields where necessary.
-- Validate important data changes through trusted backend operations.
-- Use appropriate deletion and update rules to preserve data integrity.
+- Each user profile will be associated with an authenticated Supabase user.
+- A facility may contain multiple departments.
+- A department may offer multiple services.
+- Staff members may have assignments to authorized facilities and departments.
+- Appointment slots will define the available booking capacity.
+- Appointments will be associated with patients and appointment slots.
+- A valid appointment may generate one queue ticket after successful check-in.
+- Queue tickets will be associated with the relevant appointment.
+- Notifications will be associated with their intended users.
+- Feedback may be associated with a completed appointment.
 
-The user profile records will be associated with authenticated Supabase users.
+### 7.5 Data Integrity
 
-Application roles and staff permissions will be managed through trusted role information and appropriate access policies.
+Database constraints and trusted operations will be used to maintain data integrity.
 
----
+Examples:
 
-## 6. Authentication and Authorisation Design
+- Primary key constraints.
+- Foreign key constraints.
+- Unique constraints where appropriate.
+- Required field validation.
+- Appointment capacity validation.
+- Prevention of duplicate queue tickets.
+- Valid queue status transitions.
+- Appropriate transaction handling for appointment booking.
 
-### 6.1 Authentication
+Appointment availability must be checked and reserved through an atomic database operation or trusted backend process. Client-side validation alone is insufficient to prevent two users from booking the same remaining slot.
 
-Supabase Authentication will be used to manage user authentication.
-
-The system will support:
-
-- Patient registration.
-- Patient login.
-- Staff login.
-- Administrator login.
-- Credential validation.
-- Session management.
-- User logout.
-- Password recovery.
-
-Authenticated sessions will be required before users can access protected application functions.
-
-### 6.2 User Roles
-
-The proposed user roles are:
-
-| Role | Main Access |
-|---|---|
-| Patient | Patient mobile application functionality and permitted personal information. |
-| Staff | Appointment, patient check-in, and queue management functions according to assigned permissions. |
-| Administrator | Authorised administrative and system management functions. |
-
-### 6.3 Authorisation
-
-Role-based access control will be applied to protect application functionality and data.
-
-Patients will only be able to access their own permitted records.
-
-Staff members will only be able to access information and operations permitted by their assigned roles and facility assignments.
-
-Administrators will have access to authorised administrative functions.
-
-Role information used for security decisions must be stored and managed in trusted server-controlled locations. Client applications must not be allowed to grant themselves elevated permissions.
-
-Supabase Row Level Security policies will be used to enforce database-level access restrictions.
+The final constraints will depend on the appointment capacity and booking rules.
 
 ---
 
-## 7. Appointment and Queue Management Design
+## 8. Appointment and Queue Management Design
 
-### 7.1 Appointment Management
-
-The appointment management component will allow patients to view available appointment times and submit appointment requests.
-
-The backend will validate appointment requests before accepting them.
-
-Validation may include:
-
-- Authenticated patient identity.
-- Selected healthcare facility.
-- Selected department or service.
-- Appointment date and time.
-- Appointment availability.
-- Existing conflicting appointments.
-- Applicable appointment booking rules.
+### 8.1 Appointment Workflow
 
 The proposed appointment workflow is:
 
 ```mermaid
 flowchart TD
-    A[Patient Opens Mobile Application] --> B[Select Facility]
-    B --> C[Select Department or Service]
-    C --> D[View Available Appointment Slots]
-    D --> E[Select Appointment Slot]
-    E --> F[Submit Appointment Request]
-    F --> G{Slot Available?}
-    G -->|Yes| H[Save Appointment]
-    H --> I[Display Confirmation]
-    G -->|No| J[Display Availability Message]
-    J --> D
+    A["Patient Opens Application"] --> B["Select Facility"]
+    B --> C["Select Department and Service"]
+    C --> D["View Available Appointment Slots"]
+    D --> E["Select Appointment Slot"]
+    E --> F["Submit Booking Request"]
+    F --> G{"Slot Available?"}
+    G -->|Yes| H["Confirm Appointment"]
+    G -->|No| I["Display Availability Message"]
+    I --> D
+    H --> J["Display Appointment Confirmation"]
+    J --> K["Patient Visits Facility"]
+    K --> L["Validate Appointment"]
+    L --> M{"Eligible for Check-in?"}
+    M -->|Yes| N["Create Queue Ticket"]
+    M -->|No| O["Display Check-in Restriction"]
+    N --> P["Display Digital Queue Ticket"]
 ```
 
-Proposed appointment status values include:
+### 8.2 Appointment Statuses
 
-- Pending
-- Confirmed
-- Cancelled
-- Completed
+Proposed appointment statuses:
 
-The final status workflow will follow the documented business rules.
+| Status | Description |
+|---|---|
+| Pending | Appointment request is awaiting confirmation |
+| Confirmed | Appointment has been confirmed |
+| Cancelled | Appointment has been cancelled |
+| Completed | Appointment service has been completed |
 
-### 7.2 Patient Check-In
+The final status transitions will be implemented according to the approved business rules.
 
-Patients with eligible appointments will be able to complete the check-in process.
-
-The backend will validate the appointment before allowing the patient to enter the queue.
-
-Check-in validation will consider:
-
-- Appointment existence.
-- Appointment ownership.
-- Appointment status.
-- Appointment date.
-- Applicable check-in time rules.
-- Whether the patient has already checked in.
-
-A successful check-in will create the appropriate queue entry and digital ticket.
-
-### 7.3 Digital Queue Ticket
-
-After successful check-in, the system will generate a unique digital queue ticket.
-
-The ticket will contain relevant information such as:
-
-- Ticket number.
-- Healthcare facility.
-- Department or service.
-- Queue status.
-- Queue position, when available.
-- Approximate waiting time, when available.
-
-### 7.4 Queue Management
-
-Authorised staff members will be able to:
-
-- View active queue entries.
-- Monitor queue information.
-- Update permitted ticket statuses.
-- Call the next eligible patient.
-- Mark a patient as in service.
-- Complete a service.
-- Manage skipped or cancelled tickets where permitted.
-
-Proposed queue ticket statuses include:
-
-- Waiting
-- Called
-- In Service
-- Completed
-- Cancelled
-- Skipped
-
-The backend will validate queue status changes to prevent invalid workflow transitions.
-
-Queue operations that affect multiple records will use suitable database transactions or server-side operations to maintain consistency and reduce duplicate processing.
-
----
-
-## 8. Waiting-Time Estimation Architecture
-
-### 8.1 Overview
-
-QueueWise will include a Python-based waiting-time estimation component.
-
-It will process available queue-related information and return approximate waiting-time estimates for display in the patient mobile application.
-
-The initial implementation will use an explainable baseline estimation method.
-
-The Python component will be exposed through a FastAPI service so the main backend can send estimation requests and receive results.
-
-Advanced machine-learning techniques may be developed and evaluated after the baseline component is implemented and tested.
-
-### 8.2 Required Information
-
-The estimation component may use available information such as:
-
-- Number of eligible patients ahead in the queue.
-- Number of active service counters, where supported.
-- Average service duration.
-- Current queue status.
-- Current service activity.
-- Relevant historical queue information, where available.
-
-The component will validate required inputs before calculating an estimate.
-
-If required information is missing or invalid, it will return an appropriate unavailable or error response instead of an unsupported estimate.
-
-### 8.3 Initial Baseline Estimation Approach
-
-The initial Python implementation will use a simple and explainable calculation.
-
-**Estimated Waiting Time = Number of Eligible Patients Ahead × Average Service Duration**
-
-Example:
-
-- Eligible patients ahead: 4
-- Assumed average service duration: 10 minutes
-- Estimated waiting time: 40 minutes
-
-Where multiple service counters or additional queue information are available, the calculation may be refined to account for those inputs.
-
-The exact calculation rules will be implemented and tested consistently with the available data.
-
-The estimate is approximate and is not a guaranteed service time.
-
-Actual waiting times may differ because of changes in service duration, queue activity, staff availability, and other operational conditions.
-
-### 8.4 Prediction API and Estimation Workflow
-
-The Python estimation component will be exposed through a FastAPI service.
-
-The main backend will retrieve and validate relevant queue information before sending the required inputs to the API.
-
-The API will validate the received information, execute the available estimation method, and return the result or an appropriate error response.
-
-The proposed workflow is:
+### 8.3 Queue Management Workflow
 
 ```mermaid
 flowchart TD
-    A[Backend Retrieves Queue Information] --> B[Prepare Estimation Inputs]
-    B --> C[Send Request to FastAPI]
-    C --> D[Validate Inputs in Python]
-    D --> E{Inputs Valid?}
-    E -->|Yes| F[Run Baseline Estimation]
-    F --> G[Return Approximate Estimate]
-    G --> H[Backend Provides Estimate to Patient App]
-    E -->|No| I[Return Validation or Unavailable Response]
-    I --> J[Backend Provides Fallback Message]
+    A["Patient Checks In"] --> B["Validate Appointment"]
+    B --> C{"Valid Check-in?"}
+    C -->|No| D["Reject Check-in"]
+    C -->|Yes| E["Generate Queue Ticket"]
+    E --> F["Add Patient to Active Queue"]
+    F --> G["Display Queue Status"]
+    G --> H["Staff Calls Next Eligible Patient"]
+    H --> I["Update Ticket to Called"]
+    I --> J["Patient Moves to Service"]
+    J --> K["Update Ticket to In Service"]
+    K --> L["Complete Service"]
+    L --> M["Update Ticket to Completed"]
+    M --> N["Refresh Queue Information"]
 ```
 
-The component will support the following responsibilities:
+### 8.4 Queue Ticket Statuses
 
-1. Receive supported queue-related input information.
-2. Validate the received input.
-3. Process the input using the baseline estimation method.
-4. Return an approximate waiting-time estimate when processing succeeds.
-5. Return an appropriate error response when processing is unsuccessful.
+Proposed queue ticket statuses:
 
-### 8.5 Machine-Learning Enhancement
+| Status | Description |
+|---|---|
+| Waiting | Patient is waiting in the queue |
+| Called | Patient has been called by staff |
+| In Service | Patient is currently receiving the service |
+| Completed | Service has been completed |
+| Cancelled | Queue ticket has been cancelled |
+| Skipped | Patient was skipped according to queue rules |
 
-After the baseline estimation component and FastAPI integration are working, a machine-learning model may be developed and evaluated as an enhancement.
+Queue status transitions will be validated by trusted backend operations.
 
-Potential technologies include:
+### 8.5 Queue Position and Waiting-Time Updates
 
-- Python.
-- Pandas for data preparation.
-- Scikit-learn for model development and evaluation.
-- Random Forest Regression or another suitable regression approach, if justified by the available data.
+The system will display relevant queue information, such as:
 
-Synthetic queue datasets may be used for development and demonstration.
+- Queue number.
+- Current queue status.
+- Number of eligible patients ahead.
+- Approximate waiting time.
+- Relevant queue updates.
 
-The machine-learning model may be compared with the baseline method using suitable evaluation measures, such as:
+Queue position and waiting-time estimates will be recalculated using the latest available queue information.
 
-- Mean Absolute Error (MAE).
-- Root Mean Squared Error (RMSE).
-- R-squared, where appropriate.
-
-Evaluation results will describe performance only on the datasets and test conditions used.
-
-Synthetic-data results must not be presented as evidence of real-world hospital prediction accuracy.
-
-The machine-learning model is a later enhancement. It does not replace the initial requirement to implement the Python baseline estimation method and FastAPI integration.
-
-### 8.6 Estimate Updates and Limitations
-
-When relevant queue information changes, the backend will request or trigger an updated estimate as appropriate.
-
-The patient application will display the latest available estimate and identify it as approximate.
-
-If the prediction API is unavailable, an input is invalid, or estimation fails, the system will display an appropriate fallback message.
-
-QueueWise will not make medical decisions or prioritise patients based on medical urgency.
+The displayed estimate is approximate and may change when the queue changes.
 
 ---
 
-## 9. Notification Architecture
+## 9. Authentication and Authorization Design
 
-### 9.1 Overview
+### 9.1 Authentication
 
-The notification component will provide relevant updates to patients.
+Supabase Auth will be used to manage user authentication.
 
-Notifications may be generated for:
+The system will support separate access experiences for:
+
+- Patients.
+- Healthcare staff.
+- Administrators.
+
+Authenticated users will be associated with their corresponding user profiles.
+
+### 9.2 Role-Based Access Control
+
+The proposed user roles are:
+
+| Role | Access |
+|---|---|
+| Patient | Own profile, appointments, queue tickets, notifications, and feedback |
+| Staff | Authorized facility and department operations |
+| Administrator | Authorized administrative and management operations |
+
+### 9.3 Authorization Rules
+
+- Patients must only access their own personal records.
+- Staff members must only access records permitted by their facility and department assignments.
+- Administrators must have access only to the administrative operations assigned to their role.
+- Users must not be able to change their own role or grant themselves additional permissions.
+- Privileged role changes must be performed through trusted administrator-controlled operations.
+- Authorization must be enforced on the backend and through database security policies, not only by hiding frontend screens.
+
+---
+
+## 10. Security Design
+
+Security will be considered throughout development.
+
+### 10.1 Authentication Security
+
+- Use Supabase Auth for authentication.
+- Protect authenticated application routes.
+- Manage sessions securely.
+- Provide password recovery.
+- Prevent unauthorized access to protected features.
+
+### 10.2 Database Security
+
+- Enable Row Level Security on tables containing user or operational data.
+- Define policies according to user roles and assignments.
+- Restrict patient access to their own records.
+- Restrict staff access to authorized facilities and departments.
+- Restrict administrative operations to authorized administrators.
+
+### 10.3 API and Secret Management
+
+- Use HTTPS for deployed communication.
+- Keep private credentials in environment variables or an appropriate secrets-management facility.
+- Never expose Supabase service-role credentials in mobile or browser applications.
+- Never expose private FastAPI credentials or other server secrets in frontend code.
+- A Supabase publishable/anonymous client key may be used in the client application when database access is correctly protected by RLS.
+- Validate and authorize sensitive requests on the trusted backend.
+
+### 10.4 Data Privacy
+
+- Use synthetic demonstration data during development and testing.
+- Do not collect or store real patient information for this portfolio project.
+- Avoid exposing unnecessary personal information in application responses.
+- Apply appropriate access restrictions to all user-related records.
+
+### 10.5 Security Limitations
+
+QueueWise is a portfolio development project. Its security design is intended to demonstrate appropriate application development practices.
+
+It must not be represented as a certified or production-ready healthcare information system.
+
+---
+
+## 11. Notification Architecture
+
+### 11.1 Notification Types
+
+The initial notification functionality will prioritize in-app notifications.
+
+Proposed notification events include:
 
 - Appointment confirmation.
-- Appointment reminders.
-- Appointment status changes.
-- Patient check-in confirmation.
-- Queue ticket updates.
-- Relevant queue status changes.
+- Appointment cancellation.
+- Check-in confirmation.
+- Queue status changes.
+- Patient called for service.
+- Relevant appointment reminders.
 
-### 9.2 Notification Processing
+### 11.2 Notification Processing
 
-The backend will identify relevant application events and create notification records.
+Notifications will be associated with the relevant user and stored in the PostgreSQL database.
 
-The mobile application will retrieve and display notifications to the appropriate patient.
+The application will retrieve and display notifications for the authenticated user.
 
-A basic in-app notification implementation will be prioritised for the initial version.
+Supabase Realtime may be used to update notification interfaces when new notification records are created.
 
-Push notifications may be introduced when the core application functionality is working and the required notification infrastructure is available.
+### 11.3 Future Enhancement
 
-### 9.3 Notification Considerations
-
-- Notifications must be associated with the correct user.
-- Protected notification records must not be accessible to other users.
-- Notification status should be updated when a notification is read.
-- Notification failures must not incorrectly change appointment or queue records.
+Push notifications may be considered as a future enhancement, depending on implementation requirements and available services.
 
 ---
 
-## 10. Realtime Communication Design
+## 12. User Interface and Design Architecture
 
-### 10.1 Overview
+### 12.1 Design Approach
 
-QueueWise will use Supabase Realtime to support updates to important queue and appointment information across connected applications.
+The QueueWise interface will follow the approved **Arctic Intelligence Design System**.
 
-Realtime communication will help reduce the need for repeated manual refresh operations.
+The design direction combines a premium dark interface with a modern data-dashboard appearance.
 
-### 10.2 Realtime Updates
+The interface will prioritize:
 
-Potential realtime updates include:
+- Clear navigation.
+- Consistent spacing.
+- Readable typography.
+- Accessible contrast.
+- Reusable components.
+- Responsive layouts.
+- Clear status indicators.
+- Consistent interaction patterns.
 
-- Queue ticket status changes.
+### 12.2 Color Palette
+
+| Color | Hex Code | Usage |
+|---|---|---|
+| Obsidian | `#080B16` | Main background |
+| Midnight Indigo | `#11182B` | Secondary background |
+| Royal Indigo | `#263B78` | Selected elements and emphasis |
+| Arctic Cyan | `#42D9E8` | Primary highlights |
+| Sapphire | `#477BFA` | Primary actions |
+| Ice Platinum | `#E9F0FA` | Main text |
+| Mint | `#40D6A0` | Success indicators |
+| Soft Violet | `#A99AFF` | Secondary highlights |
+
+### 12.3 Typography
+
+| Font | Usage |
+|---|---|
+| Plus Jakarta Sans | Headings |
+| Inter | Body text and interface elements |
+
+### 12.4 UI/UX Design Tool
+
+Google Stitch will be used as the primary UI/UX design and prototyping tool.
+
+The design exports will serve as visual references during implementation.
+
+Exported HTML, CSS, and JavaScript prototype files will be treated as design references, not automatically as the production source code of the React Native mobile application or React web dashboard.
+
+---
+
+## 13. Real-Time Communication Design
+
+Supabase Realtime will be considered for features that require timely updates.
+
+Potential real-time features include:
+
+- Queue status updates.
 - Queue position changes.
-- Patient check-in updates.
-- Staff queue management activities.
-- Relevant appointment status changes.
+- Appointment status changes.
+- Staff queue monitoring.
+- In-app notification updates.
 
-### 10.3 Realtime Workflow
+The applications will subscribe only to the relevant data and events permitted for the authenticated user.
 
-```mermaid
-flowchart LR
-    A[Staff Updates Queue] --> B[Backend Validates Update]
-    B --> C[(PostgreSQL Database)]
-    C --> D[Supabase Realtime Event]
-    D --> E[Patient Mobile Application]
-    D --> F[Staff Dashboard]
-    E --> G[Updated Queue Information]
-```
+Realtime subscriptions will complement, rather than replace, backend authorization and database validation.
 
-Realtime subscriptions will be restricted according to the relevant authentication and database access policies.
-
-The implementation will prioritise important queue-related updates first.
+The system will also handle temporary connection failures and refresh relevant data when a connection is restored.
 
 ---
 
-## 11. API Communication Design
+## 14. Error Handling and Validation
 
-### 11.1 Overview
+The applications will include validation and error-handling mechanisms.
 
-The patient mobile application, staff dashboard, and administrator dashboard will communicate with backend services to retrieve and update system information.
+### 14.1 Frontend Validation
 
-Supabase client libraries and supported database API interfaces will be used for normal application operations.
+Examples:
 
-Database functions or trusted server-side operations will be used for important business processes that require additional validation, controlled execution, or multiple related database changes.
+- Required field validation.
+- Email format validation.
+- Password input validation.
+- Invalid form submission handling.
+- Appointment selection validation.
+- Clear error messages.
 
-The Python FastAPI service will provide the separate waiting-time estimation interface.
+### 14.2 Backend Validation
 
-The API operations described in this section are planned interfaces. They will be implemented and tested during development.
+Examples:
 
-### 11.2 API Technologies
+- Authentication checks.
+- User authorization checks.
+- Appointment availability validation.
+- Appointment capacity validation.
+- Duplicate booking prevention.
+- Check-in eligibility validation.
+- Queue status transition validation.
+- Input validation for waiting-time estimation.
 
-| Component | Technology |
+### 14.3 Error Handling
+
+The system should provide clear messages for:
+
+- Invalid login details.
+- Network failures.
+- Unavailable appointment slots.
+- Unauthorized operations.
+- Invalid check-in attempts.
+- Failed queue operations.
+- Estimation service unavailability.
+
+If waiting-time estimation is unavailable, the application should communicate that the estimate cannot currently be provided rather than displaying an invented value.
+
+---
+
+## 15. Testing Strategy
+
+Testing will be carried out throughout development.
+
+| Testing Type | Purpose |
 |---|---|
-| Main Backend Platform | Supabase |
-| Database API | Supabase REST API and supported client libraries |
-| Authentication | Supabase Authentication |
-| Realtime Communication | Supabase Realtime |
-| Custom API | Python FastAPI |
-| Data Exchange Format | JSON |
-| Deployed Communication | HTTPS |
-| API Testing | Suitable API testing tools |
+| Unit Testing | Test individual functions and components |
+| Integration Testing | Verify interactions between application modules and services |
+| API Testing | Validate API requests and responses |
+| Database Testing | Check relationships, constraints, and data integrity |
+| Authentication Testing | Verify login and access restrictions |
+| Authorization Testing | Verify role-based permissions |
+| Functional Testing | Verify required system features |
+| UI Testing | Check interface consistency and responsiveness |
+| Cross-Platform Testing | Check mobile application behaviour on supported platforms |
+| User Acceptance-Style Testing | Evaluate workflows against documented acceptance criteria |
 
-### 11.3 Main API Functional Groups
+Testing will use synthetic demonstration data.
 
-| API Group | Main Operations |
+Test cases and results will be recorded in the project's test documentation.
+
+---
+
+## 16. Deployment and Hosting Considerations
+
+The following services and approaches may be considered:
+
+| Component | Proposed Approach |
 |---|---|
-| Authentication | Registration, login, logout, and password recovery. |
-| Patient Management | Retrieve and update permitted patient profile information. |
-| Facility Management | Browse and manage hospitals and clinics. |
-| Department Management | Retrieve and manage departments. |
-| Service Management | Browse and manage healthcare services. |
-| Appointment Management | View, create, retrieve, and cancel appointments. |
-| Check-In Management | Validate appointment eligibility and record patient check-in. |
-| Queue Management | Generate tickets, retrieve queue information, and update ticket statuses. |
-| Waiting-Time Estimation | Request and retrieve approximate waiting-time estimates. |
-| Notification Management | Retrieve notifications and update notification status. |
-| Feedback Management | Submit and retrieve permitted feedback information. |
-| Staff Management | Manage staff accounts and assignments. |
-| Administration | Manage facilities, services, roles, and system settings. |
-| Analytics and Reports | Retrieve authorised operational statistics and reports. |
+| Mobile Application | Expo development and testing; later build for supported mobile platforms |
+| Web Dashboards | Suitable static or web application hosting |
+| Database and Authentication | Supabase |
+| Estimation API | Suitable Python API hosting |
+| Source Code | GitHub |
 
-### 11.4 Main API Operations
+Free tiers may be used where available.
 
-The following table describes the planned communication operations.
-
-| Operation | Method | Endpoint / Interface |
-|---|---|---|
-| Register user | Supabase SDK | Supabase Auth Sign Up |
-| User login | Supabase SDK | Supabase Auth Sign In |
-| User logout | Supabase SDK | Supabase Auth Sign Out |
-| Password recovery | Supabase SDK | Supabase Auth Password Recovery |
-| Retrieve facilities | GET | `/rest/v1/facilities` |
-| Retrieve departments | GET | `/rest/v1/departments` |
-| Retrieve services | GET | `/rest/v1/services` |
-| Retrieve patient profile | GET | `/rest/v1/user_profiles` |
-| Update patient profile | PATCH | `/rest/v1/user_profiles` |
-| Retrieve appointments | GET | `/rest/v1/appointments` |
-| Create appointment | POST | Trusted appointment creation operation |
-| Cancel appointment | POST | Trusted appointment cancellation operation |
-| Check in patient | POST | Trusted patient check-in operation |
-| Retrieve queue tickets | GET | `/rest/v1/queue_tickets` |
-| Update queue ticket | POST | Trusted queue management operation |
-| Serve next patient | POST | Trusted queue operation |
-| Retrieve notifications | GET | `/rest/v1/notifications` |
-| Submit feedback | POST | `/rest/v1/feedback` |
-
-The trusted operations listed above may be implemented using PostgreSQL database functions, Supabase Edge Functions, or another appropriate server-side implementation.
-
-The exact implementation will be selected during development.
-
-Database access will remain subject to authentication and Row Level Security policies.
-
-### 11.5 Waiting-Time Estimation API
-
-The Python FastAPI service will expose the waiting-time estimation component.
-
-**Development Base URL:**
-
-`http://localhost:8000/api/v1`
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/estimates` | Calculate an approximate waiting-time estimate. |
-| GET | `/health` | Check whether the estimation service is available. |
-
-The estimation request may include:
-
-- Number of eligible patients ahead.
-- Average service duration.
-- Relevant service or queue information where supported.
-
-Example estimation request:
-
-```json
-{
-  "patients_ahead": 4,
-  "average_service_duration": 10
-}
-```
-
-Example successful response:
-
-```json
-{
-  "success": true,
-  "estimated_wait_minutes": 40,
-  "unit": "minutes",
-  "estimate_type": "baseline",
-  "message": "This is an approximate waiting-time estimate."
-}
-```
-
-The API will validate incoming information before processing it.
-
-If required inputs are invalid or unavailable, the API will return an appropriate validation or error response.
-
-The development URL will be replaced with the appropriate deployed service URL when deployment is configured.
-
-### 11.6 API Response Format
-
-API responses will use JSON where applicable.
-
-Example successful response:
-
-```json
-{
-  "success": true,
-  "message": "Appointment created successfully",
-  "data": {
-    "appointment_id": "example-uuid",
-    "status": "confirmed"
-  }
-}
-```
-
-Example error response:
-
-```json
-{
-  "success": false,
-  "message": "Unable to process the request",
-  "error": {
-    "code": "VALIDATION_ERROR"
-  }
-}
-```
-
-The actual response structure will be implemented consistently for the relevant application operations.
-
-### 11.7 API Communication Considerations
-
-The implementation will consider:
-
-- Input validation.
-- Authentication verification.
-- Role-based authorisation.
-- Appropriate HTTP status codes.
-- Error handling.
-- Request and response validation.
-- Protection of sensitive information.
-- Secure handling of API credentials.
-- Appropriate handling of unavailable backend services.
-- Prevention of unauthorised operations.
-
-### 11.8 API Implementation Status
-
-The endpoints and operations described in this section represent the planned API design.
-
-They have not yet been implemented.
-
-They will be developed and tested during the backend implementation and integration phases.
+However, free-tier quotas, service availability, storage limits, and deployment restrictions may change. The final hosting choices will depend on the project's requirements and available free-tier resources.
 
 ---
 
-## 12. Security Architecture
+## 17. Proposed Repository Structure
 
-### 12.1 Overview
-
-Security will be considered throughout the design and implementation of QueueWise.
-
-The system will handle user accounts and appointment-related information. Therefore, appropriate authentication, authorisation, and data access restrictions are required.
-
-The initial project will use synthetic demonstration data and will not handle real patient records.
-
-### 12.2 Security Measures
-
-The proposed security measures include:
-
-- Secure user authentication.
-- Role-based access control.
-- Supabase Row Level Security policies.
-- Protected access to patient information.
-- Input validation.
-- Server-side business rule validation.
-- Secure session handling.
-- Restricted access to administrative functions.
-- HTTPS communication in deployed environments.
-- Secure storage of backend secrets and credentials.
-- Appropriate error handling without exposing sensitive technical details.
-- Verification of authentication tokens for protected FastAPI operations.
-- Appropriate access restrictions for realtime subscriptions.
-
-### 12.3 Authentication and Authorisation Protection
-
-Authentication will verify the identity of users.
-
-Authorisation will determine which application functions and records authenticated users are permitted to access.
-
-Patients must only access their own permitted records.
-
-Staff members must only access information required for their authorised responsibilities and assigned facilities.
-
-Administrators must have access only to permitted administrative operations.
-
-The backend and database policies will enforce these restrictions. Client-side route protection alone will not be considered sufficient security.
-
-### 12.4 Database Security
-
-Supabase Row Level Security policies will be applied to protected database tables.
-
-The policies will consider:
-
-- Authenticated user identity.
-- User role.
-- Record ownership.
-- Facility assignments.
-- Permitted application operations.
-
-The policies will be tested to verify that unauthorised users cannot access protected information.
-
-### 12.5 API Credential Protection
-
-Supabase public client configuration may be included in client applications where appropriate, provided that database access is protected by correctly configured Row Level Security policies.
-
-The Supabase service-role key and other privileged secrets must never be included in mobile application code, web client code, or public GitHub repositories.
-
-Sensitive environment variables will be stored in appropriate local environment files or secure deployment settings.
-
-The FastAPI service will validate authentication and authorisation for protected requests.
-
-### 12.6 Security Testing
-
-Security testing will include:
-
-- Testing unauthenticated access to protected operations.
-- Testing patient access restrictions.
-- Testing staff role restrictions.
-- Testing administrator permissions.
-- Testing database Row Level Security policies.
-- Testing invalid and unauthorised API requests.
-- Checking that privileged credentials are not exposed in client code or the public repository.
-
-### 12.7 Security Limitations
-
-QueueWise is an individual portfolio project and is not intended to operate as a production healthcare service.
-
-A real-world deployment would require additional security, privacy, legal, regulatory, and operational assessments.
-
----
-
-## 13. Error Handling and Reliability
-
-### 13.1 Overview
-
-QueueWise will include error-handling mechanisms to improve application reliability and user experience.
-
-The system should handle unexpected conditions without displaying confusing technical errors to users.
-
-### 13.2 Error Handling Requirements
-
-| Situation | Expected System Behaviour |
-|---|---|
-| Invalid login credentials | Display an appropriate authentication message. |
-| Invalid form information | Display validation messages. |
-| Appointment slot unavailable | Inform the patient and allow another slot to be selected. |
-| Failed appointment request | Display an error without showing a false confirmation. |
-| Ineligible check-in | Explain that check-in cannot be completed. |
-| Duplicate check-in attempt | Prevent duplicate queue entry creation and display an appropriate message. |
-| Queue information unavailable | Display an appropriate unavailable message. |
-| Waiting-time calculation failure | Display that the estimate is temporarily unavailable. |
-| Network connection failure | Display a connection-related message. |
-| Unauthorised access | Prevent access to the protected operation. |
-| Realtime connection failure | Display or retain the latest available information and handle reconnection appropriately. |
-
-### 13.3 Reliability Considerations
-
-- Validate important operations on the backend.
-- Prevent duplicate appointment and queue records.
-- Handle database errors appropriately.
-- Preserve successfully saved records when later operations fail.
-- Display clear application status information.
-- Provide appropriate fallback behaviour when optional services are unavailable.
-- Avoid treating unsuccessful requests as successful operations.
-- Use suitable database transactions for related operations.
-
----
-
-## 14. Proposed Technology Stack
-
-The following technologies are proposed for implementing QueueWise.
-
-| Area | Proposed Technology | Purpose |
-|---|---|---|
-| Mobile Application | React Native | Cross-platform mobile development. |
-| Mobile Framework | Expo | Mobile development and testing workflow. |
-| Mobile Language | TypeScript | Application programming. |
-| Staff Dashboard | React | Web-based staff dashboard. |
-| Administrator Dashboard | React | Web-based administrator dashboard. |
-| Dashboard Language | TypeScript | Web application programming. |
-| Styling | CSS | Application interface styling. |
-| Backend Platform | Supabase | Backend services. |
-| Database | PostgreSQL | Relational data storage. |
-| Authentication | Supabase Authentication | User authentication. |
-| Realtime | Supabase Realtime | Live information updates. |
-| Database Security | Supabase Row Level Security | Data access restrictions. |
-| Estimation Component | Python | Baseline waiting-time estimation. |
-| Prediction API | FastAPI | Exposes the Python estimation component. |
-| Data Preparation | Pandas | Supports later estimation and ML experiments. |
-| Machine Learning Enhancement | Scikit-learn | Later model development and evaluation. |
-| UI/UX Design and Prototyping | Google Stitch | AI-assisted interface design and interactive prototyping. |
-| Version Control | Git | Source code management. |
-| Code Hosting | GitHub | Project repository and documentation. |
-| Project Management | Jira | Task and backlog management. |
-| Diagram Design | Mermaid Live Editor | Technical diagrams and visual documentation. |
-
-The initial implementation will include the Python baseline waiting-time estimation component and FastAPI integration.
-
-Advanced machine-learning model development and evaluation will follow after the baseline component is working.
-
-The selected tools and services will be used within their available free or free-tier limits where possible.
-
-Additional technologies will only be introduced when required by the implemented features.
-
----
-
-## 15. Development Architecture and Project Structure
-
-### 15.1 Development Approach
-
-QueueWise is an individual personal portfolio project.
-
-The development approach will focus on delivering a functional MVP while maintaining the features defined in the project requirements.
-
-Development activities will be prioritised according to system functionality, technical dependencies, and implementation requirements.
-
-The initial implementation will focus on completing the essential patient, staff, and administrator workflows.
-
-Further refinements and advanced enhancements will be introduced after the core application is functional.
-
-### 15.2 Proposed Development Order
-
-| Stage | Development Activity | Expected Result |
-|---|---|---|
-| 1 | Development environment and application setup | Working project foundation. |
-| 2 | Backend configuration and database setup | Connected backend and database. |
-| 3 | Authentication and role management | Functional secure access. |
-| 4 | Patient mobile application foundation | Working mobile application interface. |
-| 5 | Patient profile and facility browsing | Functional patient and facility features. |
-| 6 | Appointment management | Working appointment workflow. |
-| 7 | Check-in and digital ticket generation | Functional queue entry. |
-| 8 | Queue tracking and waiting-time estimation | Patient queue monitoring and baseline estimation. |
-| 9 | Staff dashboard implementation | Functional staff interface. |
-| 10 | Administrator dashboard implementation | Functional administrative interface. |
-| 11 | Backend and application integration | Connected application workflows. |
-| 12 | Testing and error correction | More stable working application. |
-| 13 | Final documentation and GitHub presentation | Portfolio-ready project. |
-
-This order represents the proposed development priorities, not a fixed project schedule.
-
-Stages may be adjusted when implementation dependencies or technical issues require it.
-
-### 15.3 Proposed Repository Structure
-
-The existing QueueWise repository will be organised into the following structure:
+The following structure represents the intended organization of the QueueWise project.
 
 ```text
 QueueWise/
@@ -1199,176 +951,121 @@ QueueWise/
 │   │   ├── 07-Use-Case-Specifications.md
 │   │   └── 08-Requirements-Traceability-Matrix.md
 │   │
-│   ├── technical/
-│   │   ├── 10-System-Architecture-and-Technical-Design.md
-│   │   ├── QueueWise-System-Architecture.png
-│   │   ├── QueueWise-System-Architecture.mmd
-│   │   ├── QueueWise-Database-ERD.png
-│   │   └── QueueWise-Database-ERD.mmd
+│   ├── testing/
+│   │   └── 09-Test-Plan-and-Test-Cases.md
 │   │
-│   └── testing/
-│       └── 09-Test-Plan-and-Test-Cases.md
+│   └── technical/
+│       ├── 10-System-Architecture-and-Technical-Design.md
+│       └── 11-UI-UX-Design-and-Prototyping-Specification.md
 │
 ├── mobile/
-│   └── Patient mobile application
+│   └── Patient mobile application source code
 │
 ├── staff-dashboard/
-│   └── Staff and administrator web application
+│   └── Staff and admin web application source code
 │
 ├── backend/
-│   └── Backend configuration and supporting files
+│   └── Trusted backend operations and integrations
 │
 ├── ai-engine/
-│   ├── Python waiting-time estimation component
-│   ├── FastAPI service
-│   └── Later machine-learning experiments
+│   └── Python waiting-time estimation service
 │
-├── screenshots/
-│   ├── patient-mobile-app/
+├── design-exports/
+│   ├── patient-mobile/
 │   ├── staff-dashboard/
 │   └── admin-dashboard/
+│
+├── screenshots/
+│   ├── mobile-app/
+│   ├── staff-dashboard/
+│   ├── admin-dashboard/
+│   └── diagrams/
 │
 ├── README.md
 └── .gitignore
 ```
 
-The folders will contain the relevant implementation files as development progresses.
+**Repository structure notes:**
 
-The staff-dashboard directory may contain separate staff and administrator modules and role-protected routes while maintaining a shared React and TypeScript codebase.
+- The `mobile/` directory will contain the patient mobile application source code.
+- The `staff-dashboard/` directory may contain both staff and administrator role-based web interfaces.
+- The `backend/` directory will contain trusted backend operations and integrations.
+- The `ai-engine/` directory will contain the Python waiting-time estimation service.
+- The `design-exports/` directory will store Google Stitch exports for reference.
+- The `screenshots/` directory will store project interface and diagram images.
+- Documentation will remain separate from application source code.
 
-The `ai-engine` directory will contain the initial Python baseline estimation component and FastAPI service. Advanced machine-learning experiments may be added later.
-
-### 15.4 Code Organisation
-
-The applications will be organised into reusable modules and components.
-
-The mobile application may contain separate folders for:
-
-- Screens.
-- Components.
-- Navigation.
-- Services.
-- Hooks.
-- Types.
-- Theme.
-- Utilities.
-
-The web dashboard may contain separate folders for:
-
-- Pages.
-- Components.
-- Layouts.
-- Services.
-- Types.
-- Hooks.
-- Utilities.
-- Role-based routes.
-
-This structure will help maintain code organisation and make the applications easier to develop and maintain.
+The repository structure may be adjusted during implementation when the final application setup is established.
 
 ---
 
-## 16. Deployment Considerations
+## 18. Development and Implementation Approach
 
-### 16.1 Development Environment
+Development will follow an iterative approach.
 
-The system will initially be developed and tested in a local development environment.
+The proposed implementation sequence is:
 
-The mobile application will be tested using suitable Expo development and preview workflows.
+| Phase | Main Activities |
+|---|---|
+| 1. Project Setup | Prepare development environments, repository, and project configuration |
+| 2. Database and Backend Foundation | Configure Supabase, database tables, authentication, and security policies |
+| 3. Patient Application Core | Implement registration, login, facility browsing, and appointment workflows |
+| 4. Staff Dashboard | Implement appointment handling, check-in, and queue management |
+| 5. Queue Management Integration | Connect patient and staff workflows through shared backend data |
+| 6. Waiting-Time Estimation | Implement the Python FastAPI baseline estimation service |
+| 7. Admin Dashboard | Implement facility, department, service, staff, role, and monitoring features |
+| 8. Real-Time and Notifications | Integrate relevant real-time updates and in-app notifications |
+| 9. Testing and Refinement | Test application workflows, permissions, integrations, and responsive interfaces |
+| 10. Deployment and Documentation | Prepare deployment, screenshots, GitHub documentation, and project presentation |
 
-The web dashboards will be tested using supported modern web browsers.
-
-The Python FastAPI service will initially run in a local development environment.
-
-### 16.2 Backend Deployment
-
-Supabase will provide the proposed hosted authentication, database, and realtime services.
-
-The project will use available free-tier resources where possible.
-
-The deployed FastAPI service will be configured with the required environment variables and protected API access.
-
-### 16.3 Mobile Application Distribution
-
-The mobile application will initially be demonstrated using suitable development builds or Expo preview workflows.
-
-Publishing to official application stores is not required for completing the initial portfolio version.
-
-### 16.4 Staff and Administrator Dashboard Hosting
-
-The staff and administrator dashboards may be hosted using a suitable free-tier web hosting service after the applications are stable.
-
-### 16.5 GitHub Repository
-
-GitHub will be used to maintain the source code and project documentation.
-
-The repository will include:
-
-- Project overview.
-- Business analysis documents.
-- Technical documentation.
-- Application source code.
-- Setup instructions.
-- Screenshots.
-- Testing information.
-- Demonstration information.
-
-Sensitive credentials, API keys, and environment configuration secrets must not be committed to the public repository.
+The sequence may be refined as implementation progresses, while preserving the agreed functional requirements.
 
 ---
 
-## 17. Technical Constraints and Assumptions
+## 19. Technical Constraints and Limitations
 
-### 17.1 Project Constraints
+The following constraints and limitations are recognized:
 
-- QueueWise is an individual personal portfolio project.
-- Development will prioritise a functional MVP and efficient completion.
-- The project will use free or free-tier tools and services where possible.
-- The system will be developed and tested using synthetic demonstration data.
-- Access to actual hospital systems and patient records is not available.
-- Actual healthcare stakeholder validation is outside the current project scope.
-- Advanced machine-learning functionality is not required before the initial baseline implementation.
-- Features may be refined during implementation when technical limitations are identified.
-
-### 17.2 Technical Assumptions
-
-- Users will have access to an internet connection when using cloud-based services.
-- Patients will access the system through supported mobile devices.
-- Staff and administrators will access their dashboards through supported web browsers.
-- Supabase will provide the initial authentication, database, and realtime services.
-- Appointment and queue workflows will follow the documented business rules.
-- Waiting-time estimates will be approximate and depend on available queue information.
-- Synthetic data will be used for development, demonstration, and testing.
-- The initial implementation will represent a portfolio demonstration system.
-
-### 17.3 Scope Limitations
-
-QueueWise will not provide:
-
-- Medical diagnosis or treatment recommendations.
-- Clinical decision support.
-- Emergency triage or medical urgency prioritisation.
-- Guaranteed appointment availability in real healthcare facilities.
-- Guaranteed waiting-time accuracy.
-- Integration with actual hospital information systems.
-
-These limitations will be maintained throughout the initial project implementation.
+- The project is developed as an individual portfolio project.
+- Development will prioritize free tools and available free-tier services.
+- Synthetic data will be used instead of real hospital or patient records.
+- The system will not initially integrate with existing hospital information systems.
+- Waiting-time estimates are approximate and cannot guarantee actual waiting times.
+- The initial estimation component will use a rule-based calculation.
+- Advanced machine learning is a future enhancement.
+- Push notifications may be considered after the initial in-app notification functionality.
+- Free hosting and backend services may impose usage restrictions.
+- The project is not intended for clinical decision-making, diagnosis, treatment, or emergency triage.
+- The system is a portfolio project and is not represented as a production-ready healthcare platform.
 
 ---
 
-## 18. Conclusion
+## 20. Future Enhancements
 
-This document presents the proposed system architecture and technical design for QueueWise.
+Potential future improvements include:
 
-It describes how the patient mobile application, staff dashboard, administrator dashboard, backend services, database, realtime communication, and Python waiting-time estimation component will work together.
+- Advanced machine-learning-based waiting-time estimation.
+- More detailed queue analytics.
+- Push notification support.
+- Additional reporting and dashboard visualizations.
+- Enhanced facility-level configuration.
+- Improved accessibility.
+- Additional languages.
+- Integration with external healthcare systems, subject to appropriate authorization and requirements.
 
-The proposed technology stack provides a practical foundation for developing a cross-platform healthcare appointment and queue management system using accessible development tools.
+These enhancements will be considered separately from the initial implementation scope.
 
-The implementation will prioritise the essential application workflows and the initial baseline waiting-time estimation component.
+---
 
-Advanced machine-learning functionality will be considered after the baseline implementation is completed and evaluated.
+## 21. Conclusion
 
-This technical design will serve as a reference during development and may be refined when implementation requirements become clearer.
+This document defines the proposed system architecture and technical design for QueueWise.
+
+The architecture separates the patient mobile application, staff and administrator web interfaces, backend operations, database services, and waiting-time estimation component.
+
+Supabase will provide the primary authentication, database, access-control, and real-time capabilities, while Python FastAPI will support the initial rule-based waiting-time estimation functionality.
+
+The proposed design provides a structured foundation for implementing the documented business and functional requirements while allowing future improvements.
 
 ---
 
