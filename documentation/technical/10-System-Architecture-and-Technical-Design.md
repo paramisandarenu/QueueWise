@@ -135,13 +135,13 @@ flowchart TB
     STAFF --> OPS
     ADMIN --> OPS
 
-    PATIENT --> DB
-    STAFF --> DB
-    ADMIN --> DB
+    PATIENT -->|"Authorized data access"| DB
+    STAFF -->|"Authorized data access"| DB
+    ADMIN -->|"Authorized data access"| DB
 
-    DB --> RLS
-    OPS --> DB
-    DB --> RT
+    DB --- RLS
+    OPS <--> DB
+    DB <--> RT
 
     RT --> PATIENT
     RT --> STAFF
@@ -160,12 +160,12 @@ flowchart TB
 3. Administrators use the admin dashboard to manage system information and monitor operations.
 4. Supabase Auth handles user authentication.
 5. PostgreSQL stores application data.
-6. Row Level Security restricts access according to authenticated users and their authorized roles.
+6. Row Level Security restricts direct database access according to authenticated users and their authorized roles.
 7. Supabase Realtime supports updates to subscribed application interfaces.
 8. Trusted backend operations validate sensitive business processes.
-9. The backend sends the minimum validated queue information required to the FastAPI estimation service.
-10. FastAPI calculates an approximate waiting-time estimate and returns the result to the main backend.
-11. The main backend returns the authorized result to the relevant application.
+9. The backend retrieves the required queue information and sends the minimum validated inputs to the FastAPI estimation service.
+10. FastAPI calculates an approximate waiting-time estimate using the baseline algorithm.
+11. The estimation service returns the result to the trusted backend, which provides the authorized result to the relevant application.
 
 The estimation service will not receive unrestricted access to the application database.
 
@@ -294,7 +294,9 @@ The proposed services include:
 
 **Row Level Security**
 
-RLS policies will restrict database access based on the authenticated user's identity, role, and authorized facility assignments.
+RLS policies will restrict direct database access based on the authenticated user's identity, role, and authorized facility assignments.
+
+Sensitive operations will additionally be validated through trusted backend operations.
 
 **Supabase Realtime**
 
@@ -355,13 +357,15 @@ This is a simplified baseline calculation. Actual waiting times may vary because
 
 The proposed architecture is:
 
-1. The application requests queue information through the main backend.
-2. The main backend verifies the user's authorization.
-3. The backend retrieves the necessary queue information.
+1. The application requests waiting-time information through the main backend.
+2. The main backend verifies the user's authentication and authorization.
+3. The backend retrieves the necessary queue information from the database.
 4. The backend sends the minimum validated inputs to the FastAPI service.
-5. FastAPI calculates the estimated waiting time.
-6. The service returns the estimate.
+5. FastAPI calculates an approximate waiting-time estimate using the baseline algorithm.
+6. FastAPI returns the estimate to the main backend.
 7. The main backend returns the authorized result to the application.
+
+The estimation service will process only the inputs required for calculation. It will not have unrestricted direct database access.
 
 ### 6.4 Proposed FastAPI Operations
 
