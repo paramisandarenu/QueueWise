@@ -1,0 +1,100 @@
+
+erDiagram
+    USER_PROFILES {
+        uuid user_id PK
+        string full_name
+        string email
+        string phone
+        string account_status
+        datetime created_at
+    }
+
+    FACILITIES {
+        uuid facility_id PK
+        string facility_name
+        string facility_type
+        string address
+        string contact_number
+        string status
+    }
+
+    DEPARTMENTS {
+        uuid department_id PK
+        uuid facility_id FK
+        string department_name
+        string description
+        string status
+    }
+
+    SERVICES {
+        uuid service_id PK
+        uuid department_id FK
+        string service_name
+        int average_service_duration
+        string status
+    }
+
+    STAFF_ASSIGNMENTS {
+        uuid assignment_id PK
+        uuid user_id FK
+        uuid facility_id FK
+        string staff_role
+        string status
+    }
+
+    APPOINTMENTS {
+        uuid appointment_id PK
+        uuid patient_id FK
+        uuid facility_id FK
+        uuid service_id FK
+        date appointment_date
+        time appointment_time
+        string appointment_status
+        datetime created_at
+    }
+
+    QUEUE_TICKETS {
+        uuid ticket_id PK
+        uuid appointment_id FK
+        uuid patient_id FK
+        uuid facility_id FK
+        int queue_number
+        string queue_status
+        int estimated_wait_minutes
+        datetime check_in_time
+        datetime served_at
+        uuid served_by FK
+    }
+
+    NOTIFICATIONS {
+        uuid notification_id PK
+        uuid user_id FK
+        string title
+        string message
+        string notification_type
+        boolean is_read
+        datetime created_at
+    }
+
+    FEEDBACK {
+        uuid feedback_id PK
+        uuid patient_id FK
+        uuid appointment_id FK
+        int rating
+        string comments
+        datetime created_at
+    }
+
+    USER_PROFILES ||--o{ APPOINTMENTS : books
+    USER_PROFILES ||--o{ STAFF_ASSIGNMENTS : assigned
+    FACILITIES ||--o{ DEPARTMENTS : contains
+    DEPARTMENTS ||--o{ SERVICES : offers
+    FACILITIES ||--o{ APPOINTMENTS : receives
+    SERVICES ||--o{ APPOINTMENTS : selected_for
+    APPOINTMENTS ||--o| QUEUE_TICKETS : generates
+    USER_PROFILES ||--o{ QUEUE_TICKETS : owns
+    FACILITIES ||--o{ QUEUE_TICKETS : manages
+    STAFF_ASSIGNMENTS ||--o{ QUEUE_TICKETS : serves
+    USER_PROFILES ||--o{ NOTIFICATIONS : receives
+    USER_PROFILES ||--o{ FEEDBACK : submits
+    APPOINTMENTS ||--o| FEEDBACK : receives

@@ -1,0 +1,40 @@
+
+flowchart TB
+    subgraph CLIENTS["QueueWise Applications"]
+        PATIENT["Patient Mobile App<br/>React Native + Expo<br/>TypeScript"]
+        STAFF["Staff Web Dashboard<br/>React + TypeScript"]
+        ADMIN["Admin Web Dashboard<br/>React + TypeScript"]
+    end
+
+    subgraph BACKEND["Backend Services"]
+        API["Supabase Services<br/>Authentication and API"]
+        FASTAPI["Python FastAPI<br/>Waiting-Time Estimator"]
+    end
+
+    subgraph DATA["Data Layer"]
+        DB[("Supabase PostgreSQL<br/>Database")]
+        STORAGE["Supabase Storage"]
+        REALTIME["Supabase Realtime"]
+    end
+
+    subgraph AI["AI Component"]
+        ESTIMATOR["Baseline Waiting-Time Algorithm<br/>Python"]
+        ML["Advanced ML Enhancement<br/>Future Enhancement"]
+    end
+
+    PATIENT --> API
+    STAFF --> API
+    ADMIN --> API
+
+    API <--> DB
+    API <--> STORAGE
+    API <--> REALTIME
+
+    API --> FASTAPI
+    FASTAPI --> ESTIMATOR
+    ESTIMATOR --> DB
+    ESTIMATOR -.-> ML
+
+    REALTIME --> PATIENT
+    REALTIME --> STAFF
+    REALTIME --> ADMIN
